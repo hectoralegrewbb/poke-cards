@@ -1,7 +1,7 @@
 // Animaciones de ataque con sprite sheets (tiras horizontales). Cada tira se anima con CSS steps().
 // Si el usuario pide menos movimiento, devuelve null y combate usa los efectos CSS de siempre.
 import { h } from "./dom.js";
-import { moveFxFor } from "./moveFxData.js";
+import { fxTiming, moveFxFor } from "./moveFxData.js";
 
 const basePath = "../assets/fx/";
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,15 +24,18 @@ export function moveSprites(type, power) {
   const plan = moveFxFor(type, power);
   if (!plan.hit) return null;
   return {
-    shotElement: plan.shot ? spriteElement(plan.shot, { loop: true, duration: 360, className: "fxShotSprite" }) : null,
+    shotElement: plan.shot ? spriteElement(plan.shot, { loop: true, duration: 420, className: "fxShotSprite" }) : null,
     playHit(field, x, y) {
       for (const info of [plan.hitExtra, plan.hit]) {
         if (!info) continue;
-        const sprite = spriteElement(info, { className: "fxHitSprite" });
-        sprite.style.left = `${x}px`;
-        sprite.style.top = `${y}px`;
+        const sprite = spriteElement(info, { className: "fxHitSprite", duration: fxTiming.hit - 100 });
+        // Se mantiene dentro del campo: un sprite de 140 px pegado al borde ensanchaba la página en móvil.
+        const halfW = info.size / 2;
+        const halfH = Math.round(info.size * info.h / info.w) / 2;
+        sprite.style.left = `${Math.min(Math.max(x, halfW), Math.max(halfW, field.clientWidth - halfW))}px`;
+        sprite.style.top = `${Math.min(Math.max(y, halfH), Math.max(halfH, field.clientHeight - halfH))}px`;
         field.append(sprite);
-        setTimeout(() => sprite.remove(), 560);
+        setTimeout(() => sprite.remove(), fxTiming.hit);
       }
     }
   };

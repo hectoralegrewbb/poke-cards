@@ -200,7 +200,7 @@ section.combat { display: grid; gap: 10px; position: relative; }
 .float.dmg { color: var(--c12); } .float.heal { color: var(--c5); } .float.shieldFx { color: var(--c11); }
 .float.crit { color: var(--c4); font-size: 22px; } .float.crit::after { content: "¡CRÍTICO!"; display: block; font-size: 8px; color: var(--c2); }
 .px { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; z-index: 29; pointer-events: none; animation: scatter .7s steps(7) forwards; }
-.tile.lungePlayer .spriteBox { animation: lungeP .45s steps(5); } .tile.lungeEnemy .spriteBox { animation: lungeE .45s steps(5); }
+.tile.lungePlayer .spriteBox { animation: lungeP .6s steps(6); } .tile.lungeEnemy .spriteBox { animation: lungeE .6s steps(6); }
 .tile.hit .sprite { animation: blinkSprite .5s steps(2) 3; }
 .tile.faint .spriteBox { animation: sink .9s steps(9) forwards; }
 .tile.healed .spriteBox, .tile.shielded .spriteBox, .tile.charge .spriteBox { animation: glow .5s steps(2) 2; }
@@ -214,8 +214,8 @@ section.combat { display: grid; gap: 10px; position: relative; }
 @keyframes rainbow { 0% { background: var(--c3); } 25% { background: var(--c4); } 50% { background: var(--c5); } 75% { background: var(--c11); } }
 @keyframes rise { to { top: -26px; opacity: 0; } }
 @keyframes scatter { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-@keyframes lungeP { 40% { transform: translate(46px, -26px); } }
-@keyframes lungeE { 40% { transform: translate(-46px, 26px); } }
+@keyframes lungeP { 40% { transform: translate(var(--lx, 46px), var(--ly, -26px)); } }
+@keyframes lungeE { 40% { transform: translate(var(--lx, -46px), var(--ly, 26px)); } }
 @keyframes blinkSprite { 50% { opacity: 0; filter: brightness(3); } }
 @keyframes sink { to { transform: translateY(40px); opacity: 0; clip-path: inset(0 0 100% 0); } }
 @keyframes glow { 50% { filter: brightness(2) saturate(1.4); } }
@@ -590,7 +590,7 @@ button, .option, .member, .card, .stockItem, .starterCard { touch-action: manipu
 .flatArt { vertical-align: middle; }
 
 /* Efectos de ataque propios (solo CSS). Estructura: .fxShot (viaja) > .fxBody (rota hacia el blanco) con ::before = estela y ::after = núcleo. */
-.fxShot { position: absolute; z-index: 12; width: 0; height: 0; pointer-events: none; animation: fxFly .5s cubic-bezier(.35,.05,.75,.6) forwards; }
+.fxShot { position: absolute; z-index: 12; width: 0; height: 0; pointer-events: none; animation: fxFly var(--shotMs, .5s) cubic-bezier(.35,.05,.75,.6) forwards; }
 .fxBody { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: rotate(var(--fxAngle, 0deg)); --s: 24px; --fxA: #f4f4f4; --fxB: #b8c0d8; }
 .fxBody::before { content: ""; position: absolute; right: 0; top: -5px; width: 52px; height: 10px; border-radius: 10px 0 0 10px; background: linear-gradient(to left, var(--fxA), transparent); filter: blur(2px); opacity: .85; }
 .fxBody::after { content: ""; position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s); background: radial-gradient(circle at 38% 38%, #fff, var(--fxA) 55%, var(--fxB)); border-radius: 50%; box-shadow: 0 0 14px var(--fxA); }

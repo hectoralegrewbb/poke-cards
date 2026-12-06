@@ -22,6 +22,9 @@ const byType = {
   dark: { shot: "boltDark", hit: "vortex" },
   steel: { shot: "boltLight", hit: "hyperspeed" }
 };
+// Ritmo del combate (ms): cada técnica ocupa un "beat"; el proyectil vuela `shot` y el impacto dura `hit`.
+export const fxTiming = { beat: 1000, shot: 650, hit: 700 };
+
 const fallback = byType.normal;
 const bigPower = 80;
 

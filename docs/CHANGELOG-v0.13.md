@@ -61,3 +61,9 @@
 # v0.13.5 — Fix: pantalla desplazada al atacar
 
 - Con las animaciones nuevas, cada impacto agregaba un `<span>` vacío al `.field` (que es una grilla): durante ~0,5 s ocupaba una celda y desplazaba a los Pokémon. Ahora con sprites no se agrega ese elemento. Verificado en 412×915: las posiciones de las fichas no cambian durante el ataque.
+
+# v0.13.6 — Ritmo de combate y saltos de ataque
+
+- **Más lento:** cada técnica ocupa 1000 ms (antes 520). El proyectil vuela 650 ms, el impacto dura 700 ms y el daño/KO se muestra cuando llega el impacto. Ajustable en `fxTiming` (`web/ui/moveFxData.js`).
+- **Salto de ataque dirigido:** el Pokémon que ataca se desplaza hacia su blanco real (máx. 40 px, `--lx/--ly`) en vez de un desplazamiento fijo; el fijo empujaba las fichas fuera de la pantalla en móvil, sobre todo a las de la derecha y a los rivales.
+- **Impactos dentro del campo:** el sprite de impacto se acota a los bordes del campo; uno de 140 px junto al borde ensanchaba la página.

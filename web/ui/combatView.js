@@ -12,6 +12,7 @@ import { icon, abilityIcon, typeIcon, moveCategoryIcon } from "./pixelIcons.js";
 import { attachCardHold, cardImage, hasSprite, showCardName } from "./cardSprite.js";
 import { cardEffectIcons, describeCard, describeEffects, errorText, formatEvent, statusInfo, typeColors, typeNames } from "./labels.js";
 import { sfx } from "./sfx.js";
+import { fxTiming } from "./moveFxData.js";
 import { t } from "../../src/shared/i18n.js";
 
 // Nivel de referencia para colorear a los rivales: el promedio de tu equipo.
@@ -126,10 +127,10 @@ function pushEvents(ctx, state, events) {
     if (line) logLines.push(line);
     const actor = event.actorId ? findPokemon(state, event.actorId) : null;
     if (event.type === "moveUsed" && actor) {
-      time += 520;
+      time += fxTiming.beat;
       const used = state.data.moves[event.moveId];
-      if (used.power > 0) ctx.fx.push({ projectile: true, fromUid: event.actorId, toUids: event.targetIds ?? [event.targetId], attackType: used.type, power: used.power, sound: `type:${used.type}`, delay: time - 520 });
-      ctx.fx.push({ uid: actor.uid, cls: actor.side === "player" ? "lungePlayer" : "lungeEnemy", delay: time - 520 });
+      if (used.power > 0) ctx.fx.push({ projectile: true, fromUid: event.actorId, toUids: event.targetIds ?? [event.targetId], attackType: used.type, power: used.power, sound: `type:${used.type}`, delay: time - fxTiming.beat });
+      ctx.fx.push({ uid: actor.uid, toUid: (event.targetIds ?? [event.targetId])[0], cls: actor.side === "player" ? "lungePlayer" : "lungeEnemy", delay: time - fxTiming.beat });
     }
     if (event.type === "damage") {
       const resisted = event.typeMultiplier > 0 && event.typeMultiplier < 1;
@@ -138,14 +139,14 @@ function pushEvents(ctx, state, events) {
       ctx.fx.push({
         uid: event.targetId, cls: "hit", text: event.amount > 0 ? `-${event.amount}` : "0", floatCls: "dmg", crit: event.isCrit,
         note, noteCls: effective ? "good" : "weak",
-        burst: event.isCrit ? "crit" : "hit", sound: event.isCrit ? "crit" : effective ? "super" : resisted || event.amount === 0 ? "resist" : "hit", delay: time - 250, shake: event.isCrit || effective
+        burst: event.isCrit ? "crit" : "hit", sound: event.isCrit ? "crit" : effective ? "super" : resisted || event.amount === 0 ? "resist" : "hit", delay: time - fxTiming.beat + fxTiming.shot, shake: event.isCrit || effective
       });
     }
     if (event.type === "statusApplied") ctx.fx.push({ uid: event.targetId, cls: `afflicted-${event.status}`, text: event.status === "poison" ? t("VENENO") : event.status === "burn" ? t("QUEMA") : event.status === "paralysis" ? t("PARÁLISIS") : t("RETROCESO"), floatCls: "statusFx", burst: event.status === "poison" ? "poison" : event.status === "paralysis" ? "electric" : "fire", delay: time });
     if (event.type === "statusDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", delay: time });
     if (event.type === "flinched") ctx.fx.push({ uid: event.targetId, cls: "staggered", text: t("¡RETROCESO!"), floatCls: "statusFx", delay: time });
     if (event.type === "paralyzed") ctx.fx.push({ uid: event.targetId, cls: "afflicted-paralysis", text: t("¡PARALIZADO!"), floatCls: "statusFx", burst: "electric", delay: time });
-    if (event.type === "fainted") ctx.fx.push({ uid: event.pokemonId, cls: "faint", sound: "faint", delay: time - 100 });
+    if (event.type === "fainted") ctx.fx.push({ uid: event.pokemonId, cls: "faint", sound: "faint", delay: time - fxTiming.beat + fxTiming.shot + 150 });
     if (event.type === "healed") ctx.fx.push({ uid: event.targetId, cls: "healed", text: `+${event.amount}`, floatCls: "heal", burst: "heal", sound: "heal", delay: time });
     if (event.type === "shieldGained") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `+${event.amount}`, floatCls: "shieldFx", burst: "shield", sound: "shield", delay: time });
     if (event.type === "cardsDrawn") event.cardUids.forEach((uid, index) => ctx.fx.push({ cardUid: uid, cls: "dealt", delay: 120 * index + time }));
@@ -158,8 +159,8 @@ function pushEvents(ctx, state, events) {
     if (event.type === "berrySaved") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: t("¡AGUANTÓ!"), floatCls: "shieldFx", burst: "shield", sound: "passive", delay: time, banner: null });
     if (event.type === "cardSearched") ctx.fx.push({ cardUid: event.cardUid, cls: "dealt", delay: time });
     // Habilidades y clima.
-    if (event.type === "abilityImmune") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `✦ ${event.name}`, floatCls: "passiveFx", note: t("NO AFECTA"), noteCls: "weak", burst: "shield", sound: "resist", delay: time - 250 });
-    if (event.type === "dodged") ctx.fx.push({ uid: event.targetId, cls: "charge", text: t("¡ESQUIVÓ!"), floatCls: "passiveFx", sound: "resist", delay: time - 250 });
+    if (event.type === "abilityImmune") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `✦ ${event.name}`, floatCls: "passiveFx", note: t("NO AFECTA"), noteCls: "weak", burst: "shield", sound: "resist", delay: time - fxTiming.beat + fxTiming.shot });
+    if (event.type === "dodged") ctx.fx.push({ uid: event.targetId, cls: "charge", text: t("¡ESQUIVÓ!"), floatCls: "passiveFx", sound: "resist", delay: time - fxTiming.beat + fxTiming.shot });
     if (event.type === "statusBlocked" || event.type === "statBlocked") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `✦ ${event.name}`, floatCls: "passiveFx", sound: "passive", delay: time });
     if (event.type === "statChanged") ctx.fx.push({ uid: event.targetId, cls: event.up ? "charge" : "hit", text: `${statNames[event.stat] ?? event.stat} ${event.up ? "▲" : "▼"}`, floatCls: event.up ? "heal" : "statusFx", delay: time });
     if (event.type === "abilityCopied") ctx.fx.push({ uid: event.targetId, cls: "charge", text: `✦ ${event.name}`, floatCls: "passiveFx", burst: "card", sound: "passive", delay: time });

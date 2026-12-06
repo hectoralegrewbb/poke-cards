@@ -3,7 +3,9 @@
 import { h } from "./dom.js";
 import { sfx } from "./sfx.js";
 import { moveSprites } from "./moveFx.js";
+import { fxTiming } from "./moveFxData.js";
 
+export { fxTiming };
 const particleColors = {
   hit: ["#f4f4f4", "#ffcd75", "#ef7d57", "#ffaa66"],
   crit: ["#ffcd75", "#f4f4f4", "#b13e53", "#73eff7", "#ffe27a"],
@@ -58,11 +60,11 @@ function launchProjectiles(root, fx) {
     const sprites = moveSprites(fx.attackType, fx.power ?? 0);
     const body = sprites ? sprites.shotElement : h("i", { class: `fxBody ${kind}`, style: `--fxAngle:${angle}deg` });
     if (sprites?.shotElement) sprites.shotElement.style.transform = `rotate(${angle}deg)`;
-    const projectile = h("span", { class: "fxShot", style: `left:${x}px;top:${y}px;--travelX:${dx}px;--travelY:${dy}px`, "aria-hidden": "true" },
+    const projectile = h("span", { class: "fxShot", style: `left:${x}px;top:${y}px;--travelX:${dx}px;--travelY:${dy}px;--shotMs:${fxTiming.shot}ms`, "aria-hidden": "true" },
       ...(sprites ? (body ? [body] : []) : [body, h("i", { class: "fxTrail" })])
     );
     field.append(projectile);
-    setTimeout(() => projectile.remove(), 560);
+    setTimeout(() => projectile.remove(), fxTiming.shot + 60);
     // Impacto + burst en el blanco
     setTimeout(() => {
       if (sprites) sprites.playHit(field, x + dx, y + dy);
@@ -80,8 +82,24 @@ function launchProjectiles(root, fx) {
         setTimeout(() => p.remove(), 700);
       }
       if (impact) setTimeout(() => impact.remove(), 520);
-    }, 440);
+    }, fxTiming.shot - 60);
   }
+}
+
+// El salto de ataque apunta al blanco real (antes era un desplazamiento fijo que en móvil se salía de la pantalla).
+function aimLunge(root, tile, toUid) {
+  const box = tile.querySelector(".spriteBox");
+  const target = root.querySelector(`[data-uid="${toUid}"] .spriteBox`);
+  if (!box || !target) return;
+  const a = box.getBoundingClientRect();
+  const b = target.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const distance = Math.hypot(dx, dy);
+  if (!distance) return;
+  const reach = Math.min(40, distance * 0.4);
+  box.style.setProperty("--lx", `${Math.round((dx / distance) * reach)}px`);
+  box.style.setProperty("--ly", `${Math.round((dy / distance) * reach)}px`);
 }
 
 // fx: { uid?, cardUid?, cls, text?, crit?, burst?, sound?, delay?, shake? }
@@ -108,6 +126,7 @@ export function playEffects(root, effects) {
         }
       }
       if (!element) return;
+      if (fx.toUid) aimLunge(root, element, fx.toUid);
       if (fx.cls) {
         element.classList.remove(fx.cls);
         void element.offsetWidth; // reinicia la animación CSS
