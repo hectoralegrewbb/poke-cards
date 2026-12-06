@@ -1,5 +1,5 @@
 // Recompensas tras ganar un combate: oro, ítems, medalla, elección de carta y oferta de captura.
-import { calculateExpReward, evolve, findEvolution, goldMultiplier, isAlive } from "../engine/index.js";
+import { abilityGoldMultiplier, calculateExpReward, evolve, findEvolution, goldMultiplier, isAlive } from "../engine/index.js";
 import { getStage } from "./mapGenerator.js";
 import { addCardToCollection } from "./deckManager.js";
 import { grantHeldItem, rollHeldDrop } from "./heldItems.js";
@@ -33,7 +33,7 @@ export function grantVictoryRewards(run, node, defeatedEnemies) {
   const rule = run.campaign.nodeRules[node.type];
   const events = [];
 
-  const gold = Math.round(calculateExpReward(defeatedEnemies, run.data) * rule.goldPerExp * goldMultiplier(run.data.heldItems, run.party));
+  const gold = Math.round(calculateExpReward(defeatedEnemies, run.data) * rule.goldPerExp * goldMultiplier(run.data.heldItems, run.party) * abilityGoldMultiplier(run.party));
   run.gold += gold;
   events.push(emitRun(run, { type: "goldGained", amount: gold }));
 
@@ -92,8 +92,7 @@ export function resolveCapture(run, accept) {
   run.pending.capture = null;
   run.pending.captureShiny = false;
   if (!accept) return { ok: true, events: [emitRun(run, { type: "captureSkipped", speciesId })] };
-  const pokemon = newPokemon(run, speciesId);
-  if (shiny) pokemon.shiny = true;
+  const pokemon = newPokemon(run, speciesId, undefined, shiny); // el variocolor trae su habilidad oculta
   const placedIn = addToRoster(run, pokemon);
   return { ok: true, events: [emitRun(run, { type: "captured", uid: pokemon.uid, speciesId, placedIn, shiny })] };
 }

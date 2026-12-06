@@ -178,7 +178,10 @@
     "power": 7,
     "cost": 1,
     "cooldown": 1,
-    "range": "melee"
+    "range": "melee",
+    "tags": [
+      "punch"
+    ]
   },
   "hammerArm": {
     "name": "Machada",
@@ -187,7 +190,10 @@
     "power": 12,
     "cost": 2,
     "cooldown": 2,
-    "range": "melee"
+    "range": "melee",
+    "tags": [
+      "punch"
+    ]
   },
   "waterGun": {
     "name": "Pistola agua",
@@ -865,7 +871,10 @@
     "power": 8,
     "cost": 2,
     "cooldown": 2,
-    "range": "melee"
+    "range": "melee",
+    "tags": [
+      "punch"
+    ]
   },
   "iceBeam": {
     "name": "Rayo hielo",
@@ -1224,7 +1233,10 @@
     "power": 5,
     "cost": 0,
     "cooldown": 1,
-    "range": "melee"
+    "range": "melee",
+    "tags": [
+      "punch"
+    ]
   },
   "meteorMash": {
     "name": "Puño meteoro",
@@ -1233,7 +1245,10 @@
     "power": 11,
     "cost": 2,
     "cooldown": 2,
-    "range": "melee"
+    "range": "melee",
+    "tags": [
+      "punch"
+    ]
   },
   "earthPower": {
     "name": "Tierra viva",

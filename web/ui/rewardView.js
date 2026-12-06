@@ -50,7 +50,15 @@ export function renderReward(ctx) {
     pending.capture ? h("div", { class: "capture" }, h("h3", {}, t("¡UN POKÉMON QUIERE UNIRSE!")),
       ctx.sprites.element(pending.capture, { facing: "front", shiny: Boolean(pending.captureShiny) }), h("div", { class: "pname" }, pending.captureShiny ? "✦ " : "", data.species[pending.capture].name),
       pending.captureShiny ? h("small", { class: "shinyNote" }, t("¡Es variocolor!")) : null,
+      captureAbility(data, pending),
       h("small", {}, run.party.length >= data.balance.party.maxSize ? t("Tu party está llena: irá a la caja.") : t("Se suma a tu party.")),
       h("div", { class: "row" }, h("button", { class: "btn primary", onClick: () => attempt(decideCapture(run, true)) }, t("CAPTURAR")),
         h("button", { class: "btn", onClick: () => attempt(decideCapture(run, false)) }, t("DEJAR IR")))) : null);
+}
+
+// Habilidad del Pokémon que se ofrece (los variocolores traen la oculta).
+function captureAbility(data, pending) {
+  const species = data.species[pending.capture];
+  const ability = data.abilities?.[(pending.captureShiny && species.altAbility) || species.ability];
+  return ability ? h("div", { class: "abilityTag" }, h("b", {}, `✦ ${ability.name}`), h("small", {}, ability.description)) : null;
 }

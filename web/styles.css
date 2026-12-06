@@ -236,6 +236,15 @@ body[data-drag="energy"] .zones { display: flex; }
 .movesWrap { display: grid; gap: 6px; }
 .passiveLine { display: flex; align-items: center; gap: 6px; font-size: 17px; color: var(--c15); border-top: 3px solid var(--c13); padding-top: 4px; line-height: 1; }
 .passiveLine b { color: var(--c8); }
+.passiveLine.rival b { color: var(--c2); }
+.abilityTag { font-size: 16px; line-height: 1.1; color: var(--c13); cursor: pointer; margin: 2px 0; }
+.abilityTag b { color: var(--c4); font-weight: normal; }
+.abilityTag small { display: block; color: var(--c12); }
+.modChip.weather { background: var(--c10); color: var(--c0); }
+.modChip.weather.sun { background: var(--c4); }
+.modChip.weather.sand { background: var(--c3); }
+.modChip.weather.hail { background: var(--c11); }
+.modChip.weather.suppressed { opacity: 0.5; text-decoration: line-through; }
 .pips.cut i { border-color: var(--c6); } .pips.up i { border-color: var(--c2); }
 .pips.cut::after { content: "▼"; color: var(--c6); font-size: 12px; } .pips.up::after { content: "▲"; color: var(--c2); font-size: 12px; }
 .mstat.buffed { color: var(--c6); font-weight: bold; }

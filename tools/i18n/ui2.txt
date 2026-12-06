@@ -278,3 +278,43 @@ x{mult} ¡EFICAZ! ||| x{mult} EFFECTIVE!
 ● EN VIVO ||| ● LIVE
 ＋ OBJETO ||| ＋ ITEM
 IDIOMA ||| LANGUAGE
+Puedes cargar energía y luego usar una técnica en el mismo turno. ||| You can load energy and then use a move in the same turn.
+Los objetos equipables pueden cambiar por completo un combate. ||| Held items can completely change a battle.
+Revisa tu mazo antes de un gimnasio: 40-45 cartas suele ser ideal. ||| Check your deck before a gym: 40-45 cards is usually ideal.
+(anulado por una habilidad) ||| (cancelled by an ability)
+AT.ESP ||| SP.ATK
+ATQ ||| ATK
+Agua +30%, Fuego −30%. ||| Water +30%, Fire −30%.
+Al final de cada ronda daña a quien no sea Hielo. ||| At the end of each round it hurts every non-Ice Pokémon.
+Al final de cada ronda daña a quien no sea Roca, Tierra o Acero. ||| At the end of each round it hurts every non-Rock/Ground/Steel Pokémon.
+Baja una estadística de {target}. ||| One of {target}'s stats fell.
+DEF ||| DEF
+DEF.ESP ||| SP.DEF
+Dejó de granizar. ||| The hail stopped.
+Dejó de llover. ||| The rain stopped.
+El sol se suavizó. ||| The sunlight faded.
+Fuego +30%, Agua −30%. ||| Fire +30%, Water −30%.
+GRANIZO ||| HAIL
+HOLGAZANEA ||| LOAFING
+LLUVIA ||| RAIN
+La presión alarga los cooldowns de {target}. ||| The pressure extends {target}'s cooldowns.
+La tormenta de arena amainó. ||| The sandstorm subsided.
+SOL INTENSO ||| HARSH SUN
+Sube una estadística de {target}. ||| One of {target}'s stats rose.
+TORMENTA DE ARENA ||| SANDSTORM
+{ability} impide que bajen las estadísticas de {target}. ||| {ability} prevents {target}'s stats from being lowered.
+{ability} protege a {target} del estado. ||| {ability} protects {target} from the status.
+{target} ahora tiene {ability}. ||| {target} now has {ability}.
+{target} está holgazaneando. ||| {target} is loafing around.
+{target} está nervioso y pierde su protección. ||| {target} is nervous and loses its protection.
+{target} pierde {amount} PS por el clima. ||| {target} loses {amount} HP to the weather.
+¡ESQUIVÓ! ||| DODGED!
+¡El sol pega fuerte! ||| The sunlight turned harsh!
+¡Empezó a granizar! ||| It started to hail!
+¡Empezó a llover! ||| It started to rain!
+¡Se levantó una tormenta de arena! ||| A sandstorm kicked up!
+¡{move} de {target} quedó bloqueada! ||| {target}'s {move} was disabled!
+¡{target} aguantó con Robustez y quedó con 1 PS! ||| {target} endured with Sturdy and was left with 1 HP!
+¡{target} esquivó el ataque! ||| {target} dodged the attack!
+¡{target} no recibe daño gracias a {ability}! ||| {target} takes no damage thanks to {ability}!
+¡{target} quedó atrapado: sus técnicas fuertes se bloquean! ||| {target} is trapped: its strong moves are locked!

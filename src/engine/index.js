@@ -3,7 +3,7 @@ export { getTypeMultiplier } from "./typeChart.js";
 export { applyDamage, calculateDamage, calculateMoveDamage, flipCritCoins } from "./damage.js";
 export { addModifier, getMoveCost, getPowerBonus, tickModifiers } from "./modifiers.js";
 export { addCardToHand, buildDeckList, createDeck, discardFromHand, drawCards, findInHand, validateDeck } from "./deck.js";
-export { applySpecies, createPokemon, isAlive, resetForCombat, tickCooldowns } from "./pokemon.js";
+export { applySpecies, speciesAbility, createPokemon, isAlive, resetForCombat, tickCooldowns } from "./pokemon.js";
 export { calculateExpReward, calculatePartyExpReward, evolve, findEvolution, grantExp } from "./progression.js";
 export { checkCombatEnd, emit, findPokemon, getLiving, getOpponentSide, getTeam } from "./combatState.js";
 export { applyEffects, hasEffect, registerEffect } from "./effects.js";
@@ -17,3 +17,6 @@ export { consumeFlinch, inflictStatus, statusNames, tickStatusForSide } from "./
 export { averageLevel, levelFromRating, levelTone, pokemonLevel, powerRating, speciesLevel } from "./level.js";
 export { critCoinDelta, damageItemMultiplier, expMultiplier, flatDamageReduction, getHeldItem, goldMultiplier } from "./heldItems.js";
 export { runHeldForTeam, runHeldTriggers } from "./heldTriggers.js";
+export { abilityGoldMultiplier, activeWeather, fieldOf, getAbility, resolveAbility } from "./abilities.js";
+export { conditionHolds, hasCondition } from "./conditions.js";
+import "./abilityEffects.js";

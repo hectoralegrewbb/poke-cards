@@ -27,12 +27,12 @@ test("rollShiny es determinista y respeta la probabilidad base", () => {
   assert.ok(Math.abs(hits - expected) < expected * 0.15, `${hits} variocolores de ${total}`);
 });
 
-test("el variocolor es solo cosmético: createPokemon no cambia estadísticas", () => {
+test("el variocolor no cambia estadísticas (solo trae la habilidad oculta)", () => {
   const normal = createPokemon({ uid: "a", speciesId: "snivy", side: "player" }, data);
   const shiny = createPokemon({ uid: "a", speciesId: "snivy", side: "player", shiny: true }, data);
   assert.equal(shiny.shiny, true);
   assert.equal(normal.shiny, undefined);
-  assert.deepEqual({ ...shiny, shiny: undefined }, { ...normal, shiny: undefined });
+  assert.deepEqual({ ...shiny, shiny: undefined, passive: null }, { ...normal, shiny: undefined, passive: null });
 });
 
 test("los encuentros salvajes pueden traer variocolor y los jefes nunca", () => {

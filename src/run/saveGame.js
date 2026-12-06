@@ -1,5 +1,6 @@
 // Guardado local versionado sin dependencias de navegador: el motor recibe snapshots JSON.
 // Se restauran ambos estados RNG para no alterar la semilla ni las probabilidades tras recargar.
+import { speciesAbility } from "../engine/pokemon.js";
 import { createRng } from "../engine/rng.js";
 
 export const saveVersion = 1;
@@ -41,6 +42,9 @@ export function restoreRun(data, saved) {
     storyEvent: fields.storyEvent ?? null,
     nodesEntered: fields.nodesEntered ?? 0,
     ending: fields.ending ?? null };
+  // La habilidad se vuelve a leer de los datos: así un guardado viejo (pasivas antiguas) o un cambio de idioma
+  // nunca dejan textos o reglas desactualizados en la instancia.
+  for (const pokemon of [...run.party, ...(run.box ?? [])]) refreshAbility(pokemon, data);
   if (combatSnapshot) {
     const { rngState: combatRngState, ...combatFields } = combatSnapshot;
     if (!Number.isInteger(combatRngState) || !combatFields.teams?.enemy) throw new Error("Combate guardado inválido");
@@ -50,5 +54,11 @@ export function restoreRun(data, saved) {
     };
   }
   if (run.phase === "combat" && !run.combat) throw new Error("Falta el combate guardado");
+  for (const enemy of run.combat?.teams.enemy ?? []) if (!enemy.passiveOverride) refreshAbility(enemy, data);
   return run;
+}
+
+function refreshAbility(pokemon, data) {
+  const species = data.species[pokemon?.speciesId];
+  if (species) pokemon.passive = speciesAbility(species, data, pokemon.shiny);
 }

@@ -131,6 +131,14 @@ export function describeStatic(modifiers = []) {
 }
 
 // Convierte un evento del motor en una línea de log. names: uid -> nombre.
+function weatherLine(weather, started) {
+  const lines = {
+    rain: [t("¡Empezó a llover!"), t("Dejó de llover.")], sun: [t("¡El sol pega fuerte!"), t("El sol se suavizó.")],
+    sand: [t("¡Se levantó una tormenta de arena!"), t("La tormenta de arena amainó.")], hail: [t("¡Empezó a granizar!"), t("Dejó de granizar.")]
+  };
+  return lines[weather]?.[started ? 0 : 1] ?? null;
+}
+
 export function formatEvent(event, { names, data }) {
   const name = (uid) => names[uid] ?? uid;
   const move = (id) => data.moves[id]?.name ?? id;
@@ -162,11 +170,25 @@ export function formatEvent(event, { names, data }) {
     case "statusCured": return t("{targetId} se curó del estado.", { targetId: name(event.targetId) });
     case "revivedInCombat": return t("¡{targetId} volvió a la batalla con {hp} PS!", { targetId: name(event.targetId), hp: event.hp });
     case "berryReady": return t("{targetId} se aferra a una Baya Zidra.", { targetId: name(event.targetId) });
-    case "berrySaved": return (event.by === "sash" ? t("¡{target} aguantó con la Banda Focus y quedó con 1 PS!", { target: name(event.targetId) }) : t("¡{target} aguantó con la Baya Zidra y quedó con 1 PS!", { target: name(event.targetId) }));
+    case "berrySaved": return (event.by === "sturdy" ? t("¡{target} aguantó con Robustez y quedó con 1 PS!", { target: name(event.targetId) }) : event.by === "sash" ? t("¡{target} aguantó con la Banda Focus y quedó con 1 PS!", { target: name(event.targetId) }) : t("¡{target} aguantó con la Baya Zidra y quedó con 1 PS!", { target: name(event.targetId) }));
     case "heldTriggered": return `${name(event.pokemonId)}: ${event.name}.`;
     case "recoil": return t("{targetId} pierde {amount} PS.", { targetId: name(event.targetId), amount: event.amount });
     case "cardSearched": return t("Buscás en tu mazo: {cardId} a la mano.", { cardId: data.cards[event.cardId]?.name ?? event.cardId });
     case "passiveTriggered": return `${name(event.pokemonId)}: ${event.name}.`;
+    case "abilityImmune": return t("¡{target} no recibe daño gracias a {ability}!", { target: name(event.targetId), ability: event.name });
+    case "dodged": return t("¡{target} esquivó el ataque!", { target: name(event.targetId) });
+    case "statusBlocked": return t("{ability} protege a {target} del estado.", { target: name(event.targetId), ability: event.name });
+    case "statBlocked": return t("{ability} impide que bajen las estadísticas de {target}.", { target: name(event.targetId), ability: event.name });
+    case "statChanged": return event.up ? t("Sube una estadística de {target}.", { target: name(event.targetId) }) : t("Baja una estadística de {target}.", { target: name(event.targetId) });
+    case "abilityCopied": return t("{target} ahora tiene {ability}.", { target: name(event.targetId), ability: event.name });
+    case "weatherStarted": return weatherLine(event.weather, true);
+    case "weatherEnded": return weatherLine(event.weather, false);
+    case "weatherDamage": return t("{target} pierde {amount} PS por el clima.", { target: name(event.targetId), amount: event.amount });
+    case "movesLocked": return t("¡{target} quedó atrapado: sus técnicas fuertes se bloquean!", { target: name(event.targetId) });
+    case "cooldownExtended": return t("La presión alarga los cooldowns de {target}.", { target: name(event.targetId) });
+    case "moveDisabled": return t("¡{move} de {target} quedó bloqueada!", { target: name(event.targetId), move: move(event.moveId) });
+    case "loafing": return t("{target} está holgazaneando.", { target: name(event.targetId) });
+    case "guardRemoved": return t("{target} está nervioso y pierde su protección.", { target: name(event.targetId) });
     case "enemySkipped": return t("{actorId} no puede actuar.", { actorId: name(event.actorId) });
     case "expAwarded": return t("Tu equipo gana {amount} EXP.", { amount: event.amount });
     case "combatEnded": return event.result === "victory" ? t("¡Victoria!") : t("Derrota...");

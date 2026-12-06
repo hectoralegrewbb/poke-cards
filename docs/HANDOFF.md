@@ -1,4 +1,4 @@
-# Pokémon Dream — documento de traspaso (v0.12.2)
+# Pokémon Dream — documento de traspaso (v0.13.0)
 
 Para retomar el proyecto en un chat nuevo. Léelo entero antes de tocar código.
 
@@ -32,13 +32,18 @@ web/ui       interfaz DOM con h(); app.js es la app, main.js solo fija el idioma
 data/*.json  balance, cards, moves, species, items, heldItems, campaigns, story, …
 i18n/*.json  diccionarios EN (en.ui, en.data, en.story) → se compilan a src/shared/en.js
 tools/       generadores y scripts de verificación (ver §7)
-tests/       207 tests
+tests/       216 tests
 ```
 - Guardado: clave `pokecards-dungeon-v2` (NO cambiar; conserva partidas), `saveVersion=1`. Preferencias: `pokemon-dream.lang`, `pokecards.textSpeed`, `pokecards.theme`; sessionStorage `pokemon-dream.resume`.
 - Determinismo: la historia elige variantes con un hash de la semilla (`hashString`), nunca con el RNG de la corrida, para no alterar combates/mapas/recompensas.
 
-## 5. Sistemas relevantes de v0.12
-- **Historia** (`src/run/story.js`, `data/story.json`): líneas con `when`, `priority` (huecos por prioridad `{1:2,2:1,3:0}` nodos), `oncePer`, `chance`, `gift` y nuevo `requires` (la línea solo es elegible si el id requerido está en `run.storySeen`; así cada personaje se presenta antes de hablar). **`data/story.json` y `i18n/en.story.json` se generan con `tools/buildStory.py`: editar el script, no el JSON.** Helpers `T(es,en)` y `V((es,en),…)`.
+## 5. Sistemas relevantes de v0.13
+- **Habilidades** (`src/engine/abilities.js`, `abilityEffects.js`, `conditions.js`): `data/abilities.json` + `ability`/`altAbility` en `species.json` se generan con `tools/buildAbilities.py` (catálogo ES/EN, fuentes PokeAPI en `tools/abilities/`). `pokemon.passive` es la habilidad resuelta (shiny → `altAbility`); `passiveOverride` para Rastro/Transformación/Momia. Corren en ambos bandos. Al restaurar un guardado se releen desde los datos (sirve para cambio de idioma).
+- **Clima** (`state.weather`): `setWeather`, `tickWeather` al inicio de turno, `applyWeatherDamage` al final; multiplicadores dentro de `calculateDamage(…, field)`.
+- **Dificultad:** presets en `src/run/difficulty.js` recalibrados (Entrenador ×0,92 PS / ×0,95 stats).
+
+## Sistemas de v0.12
+- **Historia** (`src/run/story.js`, `data/story.json`): líneas con `when`, `priority` (huecos por prioridad `{1:2,2:1,3:0}` nodos), `oncePer`, `chance`, `gift` y nuevo `requires` (la línea solo es elegible si el id requerido está en `run.storySeen`; así cada personaje se presenta antes de hablar). **Desde v0.13 `data/story.json` e `i18n/en.story.json` se editan a mano**: `tools/buildStory.py` quedó desincronizado (KeyError 'INTENTAR SALIR') y se sacó de `rebuildI18n.sh`. Helpers `T(es,en)` y `V((es,en),…)`.
 - **Máquina de escribir** (`web/ui/typewriter.js`): el DOM se redibuja entero en cada cambio, por eso el avance se calcula con una marca de inicio por clave (`started` Map) + `requestAnimationFrame`. Clic completa; `isTyping/finishTyping` para los botones SIGUIENTE. `readingTimeMs(text, typingMs)` en `storyLog.js` suma el tiempo de escritura al de lectura de la llamada.
 - **i18n**: el texto fuente en español ES la clave. En código: `t("Texto {x}", {x})`. `main.js` detecta idioma (preferencia guardada, si no `navigator.language`: es→es, otro→en), carga `en.js` por import dinámico **antes** de importar `app.js` (varios módulos llaman `t()` al importarse). Los datos del juego se traducen con `localizeData(data, dict)` (cualquier string que sea clave del diccionario). Cambiar idioma = guardar, marcar resume, `location.reload()`; `app.js` retoma la corrida. El registro de llamadas conserva el idioma de recepción.
 - **Tutor de cobertura** (`src/run/moveTutor.js`, `data/balance.json → tutor`): `coverage[tipo]` da 5 tipos extra por tipo; `coverageCap=4`, repartidos round‑robin entre los tipos de la especie; solo se agregan movimientos que dañan. Validado en `validateData.js`. Filtro por tipo en `web/ui/tutorView.js`.
@@ -48,7 +53,7 @@ tests/       207 tests
 - **Piezas de estrella / tutor / objetos equipables / Comodín / llamadas**: ver `docs/CHANGELOG-v0.11.md`.
 
 ## 6. Reglas para modificar
-1. Textos nuevos de UI: envolver con `t()` y agregar la línea `ES ||| EN` en `tools/i18n/ui1.txt` o `ui2.txt`; textos de datos (moves, items, pasivas…) en `tools/i18n/data.txt`; historia en `buildStory.py`. Luego `bash tools/rebuildI18n.sh`. `tests/i18n.test.js` falla si una clave queda sin traducir.
+1. Textos nuevos de UI: envolver con `t()` y agregar la línea `ES ||| EN` en `tools/i18n/ui1.txt` o `ui2.txt`; textos de datos (moves, items, pasivas…) en `tools/i18n/data.txt`; historia en `data/story.json` + `i18n/en.story.json`. Luego `bash tools/rebuildI18n.sh`. `tests/i18n.test.js` falla si una clave queda sin traducir.
 2. No envolver con `t()` identificadores (`event.key`, clases CSS, ids de datos) ni paths SVG.
 3. Módulos que traducen en top level están bien porque el idioma se fija antes de importar `app.js`; no importar `app.js` desde otro lado.
 4. Cambios de balance → correr `node scripts/balanceReport.js` y los scripts de §7.
@@ -56,7 +61,7 @@ tests/       207 tests
 
 ## 7. Verificación
 ```
-npm test                                   # 207 tests (debe dar 0 fail)
+npm test                                   # 216 tests (debe dar 0 fail)
 node tools/fuzz.mjs $PWD                   # esperado: problems 0, crashes 0
 node tools/determinism.mjs $PWD            # esperado: 0 de 80 no deterministas
 bash tools/rebuildI18n.sh                  # regenera inglés (avisa MISSING)

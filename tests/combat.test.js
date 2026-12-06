@@ -30,25 +30,6 @@ test("tamaño de encuentro según tipo: normal 1-3, gimnasio 4, liga 5, campeón
   assert.throws(() => makeCombat({ kind: "inexistente" }), /desconocido/);
 });
 
-test("robo: 6 en el turno 1, luego 1 por turno, más la pasiva de Serperior desde el turno 2", () => {
-  const plain = makeCombat({ party: ["samurott"], enemies: [{ speciesId: "roggenrola" }] });
-  assert.equal(plain.deck.hand.length, 6);
-  endPlayerTurn(plain);
-  assert.equal(plain.deck.hand.length, 7);
-
-  const withPassive = makeCombat({ party: ["serperior"], enemies: [{ speciesId: "roggenrola" }] });
-  assert.equal(withPassive.deck.hand.length, 6);
-  endPlayerTurn(withPassive);
-  assert.equal(withPassive.deck.hand.length, 8);
-});
-
-test("la pasiva de escudo de Gigalith se activa al inicio del turno 2", () => {
-  const state = makeCombat({ party: ["gigalith"], enemies: [{ speciesId: "patrat" }] });
-  assert.equal(state.teams.player[0].shield, 0);
-  endPlayerTurn(state);
-  assert.equal(state.teams.player[0].shield, 4);
-});
-
 test("al ganar, solo los Pokémon en pie reciben la EXP y el combate se cierra", () => {
   const state = makeCombat({ party: ["emboar", "serperior"], enemies: [{ speciesId: "patrat" }] });
   const [emboar, serperior] = state.teams.player;

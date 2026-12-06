@@ -7,10 +7,10 @@ export function emitRun(run, event) {
   return full;
 }
 
-export function newPokemon(run, speciesId, row) {
+export function newPokemon(run, speciesId, row, shiny = false) {
   const uid = `r${run.nextUid}`;
   run.nextUid += 1;
-  return createPokemon({ uid, speciesId, side: "player", row: row ?? (run.party.length < 3 ? "front" : "back") }, run.data);
+  return createPokemon({ uid, speciesId, side: "player", row: row ?? (run.party.length < 3 ? "front" : "back"), shiny }, run.data);
 }
 
 // Entra a la party si hay lugar; si no, va a la caja. Devuelve dónde quedó.

@@ -1,4 +1,6 @@
 import { movePolicies } from "./enemyAi.js";
+import "./abilityEffects.js";
+import { hasCondition } from "./conditions.js";
 import { hasEffect } from "./effects.js";
 import { hasTargetingStrategy } from "./targeting.js";
 
@@ -63,13 +65,9 @@ export function validateGameData(data) {
       check(validMethod, `species ${id}: evolución a ${evolution.to} mal definida`);
       if (evolution.method === "exp") check(Number.isInteger(evolution.minBadges ?? 0) && (evolution.minBadges ?? 0) <= 8, `species ${id}: minBadges inválidas`);
     }
-    if (species.passive) {
-      check(["turnStart", "combatStart", "static"].includes(species.passive.trigger), `species ${id}: trigger de pasiva inválido`);
-      check(Boolean(species.passive.name), `species ${id}: la pasiva necesita nombre`);
-      checkEffects(`species ${id} (pasiva)`, species.passive.effects);
-      (species.passive.static ?? []).forEach((modifier) =>
-        check(["cost", "power"].includes(modifier.kind) && Number.isFinite(modifier.amount), `species ${id}: modificador estático inválido`)
-      );
+    if (data.abilities) {
+      check(Object.hasOwn(data.abilities, species.ability), `species ${id}: habilidad inexistente "${species.ability}"`);
+      check(!species.altAbility || Object.hasOwn(data.abilities, species.altAbility), `species ${id}: habilidad oculta inexistente "${species.altAbility}"`);
     }
   }
 
@@ -110,6 +108,7 @@ export function validateGameData(data) {
     check(Object.hasOwn(data.cards, cardId), `startingDeck: carta inexistente "${cardId}"`);
   }
 
+  if (data.abilities) validateAbilities(data, check, checkEffects);
   if (data.region) validateRegion(data, check);
   if (data.campaigns) validateCampaigns(data, check);
   if (data.story) validateStory(data, check);
@@ -246,5 +245,30 @@ function validateHeldItems(data, check) {
       (trigger.effects ?? []).forEach((effect) => check(hasEffect(effect.type), `heldItem ${id}: efecto desconocido "${effect.type}"`));
     }
     for (const modifier of item.modifiers ?? []) check(heldModifierKinds.includes(modifier.kind), `heldItem ${id}: modificador inválido "${modifier.kind}"`);
+  }
+}
+
+const abilityTriggers = ["combatStart", "turnStart", "onHit", "onDamaged", "onKO", "onFainted", "onVictory"];
+const abilityModifiers = ["damageDealt", "damageTaken", "flatReduction", "critCoins", "dodge", "goldMult"];
+
+function validateAbilities(data, check, checkEffects) {
+  const checkWhen = (owner, when = {}) => Object.keys(when).forEach((key) => check(hasCondition(key), `${owner}: condición desconocida "${key}"`));
+  for (const [id, ability] of Object.entries(data.abilities)) {
+    const owner = `ability ${id}`;
+    check(Boolean(ability.name) && Boolean(ability.description), `${owner}: falta nombre o descripción`);
+    for (const trigger of ability.triggers ?? []) {
+      check(abilityTriggers.includes(trigger.on), `${owner}: disparador inválido "${trigger.on}"`);
+      check(trigger.chance === undefined || (trigger.chance > 0 && trigger.chance <= 1), `${owner}: probabilidad inválida`);
+      checkWhen(owner, trigger.when);
+      checkEffects(owner, trigger.effects);
+      checkEffects(owner, trigger.enemyEffects);
+    }
+    for (const modifier of ability.modifiers ?? []) {
+      check(abilityModifiers.includes(modifier.kind), `${owner}: modificador inválido "${modifier.kind}"`);
+      checkWhen(owner, modifier.when);
+    }
+    (ability.static ?? []).forEach((modifier) => check(["cost", "power"].includes(modifier.kind) && Number.isFinite(modifier.amount), `${owner}: modificador estático inválido`));
+    (ability.immune ?? []).forEach((entry) => checkEffects(owner, entry.effects));
+    (ability.statusGuard ?? []).forEach((guard) => checkWhen(owner, guard.when));
   }
 }

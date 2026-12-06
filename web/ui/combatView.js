@@ -4,7 +4,7 @@
 // Las cartas sobrantes vuelven a la mano si el Pokémon no las usa.
 // Jugar: arrastrá energía sobre un Pokémon (zona CARGAR) o sobre ESCUDO; arrastrá una técnica sobre un rival.
 // Con clic: Pokémon -> cartas (se cargan) -> técnica -> objetivo -> ¡USAR!
-import { averageLevel, calculateMoveDamage, endPlayerTurn, getIncomingThreats, getMoveCost, getPowerBonus, getMoveTargets, getValidTargets, isAlive, playMove, playShield, playUtility, pokemonLevel, splitCharge } from "../../src/engine/index.js";
+import { averageLevel, calculateMoveDamage, endPlayerTurn, fieldOf, getIncomingThreats, getMoveCost, getPowerBonus, getMoveTargets, getValidTargets, isAlive, playMove, playShield, playUtility, pokemonLevel, splitCharge } from "../../src/engine/index.js";
 import { levelTag } from "./levelTag.js";
 import { attachDrag } from "./dragDrop.js";
 import { h } from "./dom.js";
@@ -108,7 +108,7 @@ const stagedOwner = (cardUid) => Object.keys(staged).find((uid) => staged[uid].i
 
 function previewDamage(state, actor, move, target, boostPower) {
   if (move.power <= 0) return null;
-  const result = calculateMoveDamage({ attacker: actor, defender: target, move, boostPower: boostPower + getPowerBonus(state, actor, move), isCrit: false, balance: state.data.balance, typeChart: state.data.typeChart, heldItems: state.data.heldItems, targetCount: getMoveTargets(state, actor, move, target).length });
+  const result = calculateMoveDamage({ attacker: actor, defender: target, move, boostPower: boostPower + getPowerBonus(state, actor, move), isCrit: false, balance: state.data.balance, typeChart: state.data.typeChart, heldItems: state.data.heldItems, field: fieldOf(state), targetCount: getMoveTargets(state, actor, move, target).length });
   return result;
 }
 
@@ -157,6 +157,15 @@ function pushEvents(ctx, state, events) {
     if (event.type === "berryReady") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: t("BAYA"), floatCls: "shieldFx", burst: "card", sound: "shield", delay: time });
     if (event.type === "berrySaved") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: t("¡AGUANTÓ!"), floatCls: "shieldFx", burst: "shield", sound: "passive", delay: time, banner: null });
     if (event.type === "cardSearched") ctx.fx.push({ cardUid: event.cardUid, cls: "dealt", delay: time });
+    // Habilidades y clima.
+    if (event.type === "abilityImmune") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `✦ ${event.name}`, floatCls: "passiveFx", note: t("NO AFECTA"), noteCls: "weak", burst: "shield", sound: "resist", delay: time - 250 });
+    if (event.type === "dodged") ctx.fx.push({ uid: event.targetId, cls: "charge", text: t("¡ESQUIVÓ!"), floatCls: "passiveFx", sound: "resist", delay: time - 250 });
+    if (event.type === "statusBlocked" || event.type === "statBlocked") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `✦ ${event.name}`, floatCls: "passiveFx", sound: "passive", delay: time });
+    if (event.type === "statChanged") ctx.fx.push({ uid: event.targetId, cls: event.up ? "charge" : "hit", text: `${statNames[event.stat] ?? event.stat} ${event.up ? "▲" : "▼"}`, floatCls: event.up ? "heal" : "statusFx", delay: time });
+    if (event.type === "abilityCopied") ctx.fx.push({ uid: event.targetId, cls: "charge", text: `✦ ${event.name}`, floatCls: "passiveFx", burst: "card", sound: "passive", delay: time });
+    if (event.type === "weatherStarted") ctx.fx.push({ banner: weatherNames[event.weather] ?? event.weather, sound: "passive", delay: time });
+    if (event.type === "weatherDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", delay: time });
+    if (event.type === "loafing") ctx.fx.push({ uid: event.targetId, cls: "staggered", text: t("HOLGAZANEA"), floatCls: "statusFx", delay: time });
     if (event.type === "combatEnded") ctx.fx.push({ sound: event.result === "victory" ? "victory" : "defeat", delay: time + 200 });
   }
   while (logLines.length > 60) logLines.shift();
@@ -187,6 +196,33 @@ function fireMove(ctx, state) {
 }
 
 // ---------- piezas visuales ----------
+const weatherNames = Object.freeze({ rain: t("LLUVIA"), sun: t("SOL INTENSO"), sand: t("TORMENTA DE ARENA"), hail: t("GRANIZO") });
+const weatherHelp = Object.freeze({
+  rain: t("Agua +30%, Fuego −30%."), sun: t("Fuego +30%, Agua −30%."),
+  sand: t("Al final de cada ronda daña a quien no sea Roca, Tierra o Acero."), hail: t("Al final de cada ronda daña a quien no sea Hielo.")
+});
+const statNames = Object.freeze({ atk: t("ATQ"), def: t("DEF"), spa: t("AT.ESP"), spd: t("DEF.ESP") });
+
+function weatherChip(state) {
+  const { type, turnsLeft } = state.weather;
+  const active = fieldOf(state).weather === type;
+  return h("span", { class: `modChip weather ${type}${active ? "" : " suppressed"}`, title: `${weatherHelp[type]}${active ? "" : ` ${t("(anulado por una habilidad)")}`}` },
+    `${weatherNames[type]} · ${turnsLeft}T`);
+}
+
+// En el móvil no hay tooltip: la habilidad del rival elegido como objetivo se muestra bajo las técnicas.
+function rivalAbilityLine(state) {
+  const target = sel.targetUid ? findPokemon(state, sel.targetUid) : null;
+  const ability = target && target.side === "enemy" ? target.passiveOverride ?? target.passive : null;
+  if (!ability) return null;
+  return h("div", { class: "passiveLine rival", title: ability.description }, icon("star", { scale: 2 }),
+    h("b", {}, `${target.name} · ${ability.name}`), ` ${ability.description}`);
+}
+
+function abilityTitle(pokemon) {
+  const ability = pokemon.passiveOverride ?? pokemon.passive;
+  return ability ? `${ability.name}: ${ability.description}` : null;
+}
 function typeChip(type) {
   return h("span", { class: "chip", style: `background:${typeColors[type]}` }, typeNames[type]);
 }
@@ -251,7 +287,7 @@ function pokemonTile(ctx, state, pokemon, validSet, threats) {
   const clickable = alive || reviveTarget;
   const tile = h("div", {
     class: classes.join(" "), "data-uid": pokemon.uid, "data-drop": alive ? `${isPlayer ? "ally" : "enemy"}:${pokemon.uid}` : isPlayer ? `fallen:${pokemon.uid}` : null,
-    title: pokemon.passive ? `${pokemon.passive.name}: ${pokemon.passive.description}` : null,
+    title: abilityTitle(pokemon),
     role: clickable ? "button" : null, tabindex: clickable ? "0" : null,
     "aria-label": t("{name}, {hp} de {maxHp} PS", { name: pokemon.name, hp: pokemon.hp, maxHp: pokemon.maxHp }),
     onKeyDown: clickable ? (event) => {
@@ -356,7 +392,7 @@ function movesMenu(ctx, state) {
     const cancel = sel.mode === "attack" ? null : h("button", { class: "btn mini", onClick: () => { sel.mode = "attack"; sel.utilityUid = null; sel.cardUids = []; sfx.play("deny"); ctx.rerender(); } }, t("◀ VOLVER A TÉCNICAS"));
     return h("div", { class: "menuHint" }, hint, cancel ? h("div", {}, cancel) : null);
   }
-  const passive = actor.passive;
+  const passive = actor.passiveOverride ?? actor.passive;
   return h("div", { class: "movesWrap" }, h("div", { class: "moves" }, actor.moves.map((moveId, index) => {
     const move = state.data.moves[moveId];
     const cooldown = actor.cooldowns[index];
@@ -404,7 +440,8 @@ function movesMenu(ctx, state) {
       }
     });
     return row;
-  })), passive ? h("div", { class: "passiveLine", title: passive.description }, icon("star", { scale: 2 }), h("b", {}, passive.name), ` ${passive.description}`) : null);
+  })), passive ? h("div", { class: "passiveLine", title: passive.description }, icon("star", { scale: 2 }), h("b", {}, passive.name), ` ${passive.description}`) : null,
+  rivalAbilityLine(state));
 }
 
 function dialogBox(ctx, state) {
@@ -662,9 +699,11 @@ export function renderCombat(ctx) {
     h("header", { class: "hud" },
       h("span", {}, t("TURNO {turn}", { turn: state.turn })), h("span", { class: "kind" }, kindNames[state.kind] ?? state.kind),
       h("span", {}, state.luckyCoins ? h("span", { class: "luckyHud", title: t("Cada moneda quita una moneda al próximo tiro de crítico (más chance). Se gasta al atacar.") }, icon("clover", { scale: 2 }), t(" SUERTE x{luckyCoins}", { luckyCoins: state.luckyCoins })) : "")),
-    state.modifiers.length ? h("div", { class: "modifiers" }, state.modifiers.map((modifier) =>
-      h("span", { class: `modChip ${modifier.kind}`, title: t("{label}: quedan {turnsLeft} turno(s)", { label: modifier.label, turnsLeft: modifier.turnsLeft }) },
-        `${modifier.label} ${modifier.kind === "cost" ? modifier.amount : `+${modifier.amount} POD`} · ${modifier.turnsLeft}T`))) : null,
+    state.modifiers.length || state.weather ? h("div", { class: "modifiers" },
+      state.weather ? weatherChip(state) : null,
+      state.modifiers.map((modifier) =>
+        h("span", { class: `modChip ${modifier.kind}`, title: t("{label}: quedan {turnsLeft} turno(s)", { label: modifier.label, turnsLeft: modifier.turnsLeft }) },
+          `${modifier.label} ${modifier.kind === "cost" ? modifier.amount : `+${modifier.amount} POD`} · ${modifier.turnsLeft}T`))) : null,
     h("div", { class: "field", "data-drop": "field" },
       h("div", { class: "side enemySide" }, row("enemy", "front"), row("enemy", "back")),
       h("div", { class: "side playerSide" }, row("player", "front"), row("player", "back"))),

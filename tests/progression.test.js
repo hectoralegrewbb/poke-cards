@@ -31,7 +31,7 @@ test("la evolución cambia el set de movimientos fijo", () => {
   servine.exp = 110;
   evolve(servine, findEvolution(servine, data, { badges: 5 }), data);
   assert.deepEqual(servine.moves, data.species.serperior.moves);
-  assert.deepEqual(servine.passive, data.species.serperior.passive);
+  assert.equal(servine.passive.id, data.species.serperior.ability);
 });
 
 test("evolución por ítem: solo con el ítem correcto y nunca por EXP", () => {

@@ -1,4 +1,4 @@
-import { drawForPlayer, emit, getLiving } from "./combatState.js";
+import { drawForPlayer, emit, getLiving, getOpponentSide } from "./combatState.js";
 import { addCardToHand } from "./deck.js";
 import { addModifier } from "./modifiers.js";
 import { isAlive } from "./pokemon.js";
@@ -15,12 +15,19 @@ export function hasEffect(type) {
   return handlers.has(type);
 }
 
-function resolveTargets(state, effect, { side, source, target }) {
+// Muro Mágico / Cabeza Roca: inmunes a daño indirecto (retroceso, Casco Dentado, Piel Tosca...).
+const ignoresIndirect = (pokemon) => Boolean((pokemon.passiveOverride ?? pokemon.passive)?.flags?.indirectImmune || (pokemon.passiveOverride ?? pokemon.passive)?.flags?.recoilImmune);
+
+function resolveTargets(state, effect, { side, source, target, held }) {
   switch (effect.target ?? "target") {
     case "self":
       return source ? [source] : [];
     case "allAllies":
       return getLiving(state, side);
+    case "allEnemies":
+      return getLiving(state, getOpponentSide(side));
+    case "attacker":
+      return held?.attacker ? [held.attacker] : [];
     default:
       return target ? [target] : [];
   }
@@ -49,8 +56,10 @@ registerEffect("heal", (state, effect, { targets }) => {
 registerEffect("shield", (state, effect, { targets }) => {
   for (const pokemon of targets) {
     if (!isAlive(pokemon)) continue;
-    pokemon.shield += effect.amount;
-    emit(state, { type: "shieldGained", targetId: pokemon.uid, amount: effect.amount });
+    // amount fijo, o fraction de los PS máximos (habilidades).
+    const amount = effect.amount ?? Math.max(1, Math.round(pokemon.maxHp * effect.fraction));
+    pokemon.shield += amount;
+    emit(state, { type: "shieldGained", targetId: pokemon.uid, amount });
   }
 });
 
@@ -114,8 +123,11 @@ registerEffect("cureStatus", (state, effect, { targets }) => {
 });
 
 // Probabilidad independiente por objetivo alcanzado; usa el RNG serializable del combate.
-registerEffect("status", (state, effect, { targets }) => {
-  for (const pokemon of targets) inflictStatus(state, pokemon, effect.status, effect.chance ?? 1);
+// Dicha (effectChanceMult) multiplica la probabilidad de los efectos secundarios del atacante.
+registerEffect("status", (state, effect, { targets, source }) => {
+  const mult = (source?.passiveOverride ?? source?.passive)?.flags?.effectChanceMult ?? 1;
+  const chance = Math.min(1, (effect.chance ?? 1) * mult);
+  for (const pokemon of targets) inflictStatus(state, pokemon, effect.status, chance, source);
 });
 
 // Revive a un Pokémon debilitado durante el combate con una fracción de sus PS. Actúa desde el próximo turno.
@@ -169,7 +181,7 @@ registerEffect("healFromDamage", (state, effect, { targets, held }) => {
 // El portador se hace daño a sí mismo (Vidasfera); nunca lo debilita: como mínimo le queda 1 PS.
 registerEffect("selfDamage", (state, effect, { targets }) => {
   for (const pokemon of targets) {
-    if (!isAlive(pokemon)) continue;
+    if (!isAlive(pokemon) || ignoresIndirect(pokemon)) continue;
     const lost = Math.min(pokemon.hp - 1, Math.max(1, Math.round(pokemon.maxHp * effect.fraction)));
     if (lost <= 0) continue;
     pokemon.hp -= lost;
@@ -180,7 +192,7 @@ registerEffect("selfDamage", (state, effect, { targets }) => {
 // Daña al atacante que golpeó al portador (Casco Dentado). Ignora el escudo, como el daño de estado.
 registerEffect("damageAttacker", (state, effect, { held }) => {
   const attacker = held?.attacker;
-  if (!attacker || !isAlive(attacker)) return;
+  if (!attacker || !isAlive(attacker) || ignoresIndirect(attacker)) return;
   const lost = Math.min(attacker.hp, Math.max(1, Math.round(attacker.maxHp * effect.fraction)));
   attacker.hp -= lost;
   emit(state, { type: "recoil", targetId: attacker.uid, amount: lost });
@@ -196,7 +208,7 @@ registerEffect("damageAttacker", (state, effect, { held }) => {
 registerEffect("focusSash", (state, effect, { targets }) => {
   for (const pokemon of targets) {
     if (!isAlive(pokemon)) continue;
-    pokemon.focusSash = true;
+    pokemon.focusSash = effect.label ?? true; // "sturdy" cuando viene de Robustez
     emit(state, { type: "sashReady", targetId: pokemon.uid });
   }
 });

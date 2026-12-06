@@ -1,0 +1,658 @@
+{
+"stench": {
+"es": "Hedor",
+"en": "Stench"
+},
+"drizzle": {
+"es": "Llovizna",
+"en": "Drizzle"
+},
+"speedBoost": {
+"es": "Impulso",
+"en": "Speed Boost"
+},
+"battleArmor": {
+"es": "Armadura Batalla",
+"en": "Battle Armor"
+},
+"sturdy": {
+"es": "Robustez",
+"en": "Sturdy"
+},
+"damp": {
+"es": "Humedad",
+"en": "Damp"
+},
+"limber": {
+"es": "Flexibilidad",
+"en": "Limber"
+},
+"sandVeil": {
+"es": "Velo Arena",
+"en": "Sand Veil"
+},
+"static": {
+"es": "Electricidad Estática",
+"en": "Static"
+},
+"voltAbsorb": {
+"es": "Absorbe Electricidad",
+"en": "Volt Absorb"
+},
+"waterAbsorb": {
+"es": "Absorbe Agua",
+"en": "Water Absorb"
+},
+"oblivious": {
+"es": "Despiste",
+"en": "Oblivious"
+},
+"cloudNine": {
+"es": "Aclimatación",
+"en": "Cloud Nine"
+},
+"compoundEyes": {
+"es": "Ojo Compuesto",
+"en": "Compound Eyes"
+},
+"insomnia": {
+"es": "Insomnio",
+"en": "Insomnia"
+},
+"colorChange": {
+"es": "Cambio Color",
+"en": "Color Change"
+},
+"immunity": {
+"es": "Inmunidad",
+"en": "Immunity"
+},
+"flashFire": {
+"es": "Absorbe Fuego",
+"en": "Flash Fire"
+},
+"shieldDust": {
+"es": "Polvo Escudo",
+"en": "Shield Dust"
+},
+"ownTempo": {
+"es": "Ritmo Propio",
+"en": "Own Tempo"
+},
+"suctionCups": {
+"es": "Ventosas",
+"en": "Suction Cups"
+},
+"intimidate": {
+"es": "Intimidación",
+"en": "Intimidate"
+},
+"shadowTag": {
+"es": "Sombra Trampa",
+"en": "Shadow Tag"
+},
+"roughSkin": {
+"es": "Piel Tosca",
+"en": "Rough Skin"
+},
+"wonderGuard": {
+"es": "Superguarda",
+"en": "Wonder Guard"
+},
+"levitate": {
+"es": "Levitación",
+"en": "Levitate"
+},
+"effectSpore": {
+"es": "Efecto Espora",
+"en": "Effect Spore"
+},
+"synchronize": {
+"es": "Sincronía",
+"en": "Synchronize"
+},
+"clearBody": {
+"es": "Cuerpo Puro",
+"en": "Clear Body"
+},
+"naturalCure": {
+"es": "Cura Natural",
+"en": "Natural Cure"
+},
+"lightningRod": {
+"es": "Pararrayos",
+"en": "Lightning Rod"
+},
+"sereneGrace": {
+"es": "Dicha",
+"en": "Serene Grace"
+},
+"swiftSwim": {
+"es": "Nado Rápido",
+"en": "Swift Swim"
+},
+"chlorophyll": {
+"es": "Clorofila",
+"en": "Chlorophyll"
+},
+"illuminate": {
+"es": "Iluminación",
+"en": "Illuminate"
+},
+"trace": {
+"es": "Calco",
+"en": "Trace"
+},
+"hugePower": {
+"es": "Potencia",
+"en": "Huge Power"
+},
+"poisonPoint": {
+"es": "Punto Tóxico",
+"en": "Poison Point"
+},
+"innerFocus": {
+"es": "Fuerza Mental",
+"en": "Inner Focus"
+},
+"magmaArmor": {
+"es": "Escudo Magma",
+"en": "Magma Armor"
+},
+"waterVeil": {
+"es": "Velo Agua",
+"en": "Water Veil"
+},
+"magnetPull": {
+"es": "Imán",
+"en": "Magnet Pull"
+},
+"soundproof": {
+"es": "Insonorizar",
+"en": "Soundproof"
+},
+"rainDish": {
+"es": "Cura Lluvia",
+"en": "Rain Dish"
+},
+"sandStream": {
+"es": "Chorro Arena",
+"en": "Sand Stream"
+},
+"pressure": {
+"es": "Presión",
+"en": "Pressure"
+},
+"thickFat": {
+"es": "Sebo",
+"en": "Thick Fat"
+},
+"earlyBird": {
+"es": "Madrugar",
+"en": "Early Bird"
+},
+"flameBody": {
+"es": "Cuerpo Llama",
+"en": "Flame Body"
+},
+"runAway": {
+"es": "Fuga",
+"en": "Run Away"
+},
+"keenEye": {
+"es": "Vista Lince",
+"en": "Keen Eye"
+},
+"hyperCutter": {
+"es": "Corte Fuerte",
+"en": "Hyper Cutter"
+},
+"pickup": {
+"es": "Recogida",
+"en": "Pickup"
+},
+"truant": {
+"es": "Ausente",
+"en": "Truant"
+},
+"hustle": {
+"es": "Entusiasmo",
+"en": "Hustle"
+},
+"cuteCharm": {
+"es": "Gran Encanto",
+"en": "Cute Charm"
+},
+"plus": {
+"es": "Más",
+"en": "Plus"
+},
+"minus": {
+"es": "Menos",
+"en": "Minus"
+},
+"forecast": {
+"es": "Predicción",
+"en": "Forecast"
+},
+"stickyHold": {
+"es": "Viscosidad",
+"en": "Sticky Hold"
+},
+"shedSkin": {
+"es": "Mudar",
+"en": "Shed Skin"
+},
+"guts": {
+"es": "Agallas",
+"en": "Guts"
+},
+"marvelScale": {
+"es": "Escama Especial",
+"en": "Marvel Scale"
+},
+"liquidOoze": {
+"es": "Lodo Líquido",
+"en": "Liquid Ooze"
+},
+"overgrow": {
+"es": "Espesura",
+"en": "Overgrow"
+},
+"blaze": {
+"es": "Mar Llamas",
+"en": "Blaze"
+},
+"torrent": {
+"es": "Torrente",
+"en": "Torrent"
+},
+"swarm": {
+"es": "Enjambre",
+"en": "Swarm"
+},
+"rockHead": {
+"es": "Cabeza Roca",
+"en": "Rock Head"
+},
+"drought": {
+"es": "Sequía",
+"en": "Drought"
+},
+"arenaTrap": {
+"es": "Trampa Arena",
+"en": "Arena Trap"
+},
+"vitalSpirit": {
+"es": "Espíritu Vital",
+"en": "Vital Spirit"
+},
+"whiteSmoke": {
+"es": "Humo Blanco",
+"en": "White Smoke"
+},
+"purePower": {
+"es": "Energía Pura",
+"en": "Pure Power"
+},
+"shellArmor": {
+"es": "Caparazón",
+"en": "Shell Armor"
+},
+"airLock": {
+"es": "Bucle Aire",
+"en": "Air Lock"
+},
+"tangledFeet": {
+"es": "Tumbos",
+"en": "Tangled Feet"
+},
+"motorDrive": {
+"es": "Electromotor",
+"en": "Motor Drive"
+},
+"rivalry": {
+"es": "Rivalidad",
+"en": "Rivalry"
+},
+"steadfast": {
+"es": "Impasible",
+"en": "Steadfast"
+},
+"snowCloak": {
+"es": "Manto Níveo",
+"en": "Snow Cloak"
+},
+"gluttony": {
+"es": "Gula",
+"en": "Gluttony"
+},
+"angerPoint": {
+"es": "Irascible",
+"en": "Anger Point"
+},
+"unburden": {
+"es": "Liviano",
+"en": "Unburden"
+},
+"heatproof": {
+"es": "Ignífugo",
+"en": "Heatproof"
+},
+"simple": {
+"es": "Simple",
+"en": "Simple"
+},
+"drySkin": {
+"es": "Piel Seca",
+"en": "Dry Skin"
+},
+"download": {
+"es": "Descarga",
+"en": "Download"
+},
+"ironFist": {
+"es": "Puño Férreo",
+"en": "Iron Fist"
+},
+"poisonHeal": {
+"es": "Antídoto",
+"en": "Poison Heal"
+},
+"adaptability": {
+"es": "Adaptable",
+"en": "Adaptability"
+},
+"skillLink": {
+"es": "Encadenado",
+"en": "Skill Link"
+},
+"hydration": {
+"es": "Hidratación",
+"en": "Hydration"
+},
+"solarPower": {
+"es": "Poder Solar",
+"en": "Solar Power"
+},
+"quickFeet": {
+"es": "Pies Rápidos",
+"en": "Quick Feet"
+},
+"normalize": {
+"es": "Normalidad",
+"en": "Normalize"
+},
+"sniper": {
+"es": "Francotirador",
+"en": "Sniper"
+},
+"magicGuard": {
+"es": "Muro Mágico",
+"en": "Magic Guard"
+},
+"noGuard": {
+"es": "Indefenso",
+"en": "No Guard"
+},
+"stall": {
+"es": "Rezagado",
+"en": "Stall"
+},
+"technician": {
+"es": "Experto",
+"en": "Technician"
+},
+"leafGuard": {
+"es": "Defensa Hoja",
+"en": "Leaf Guard"
+},
+"klutz": {
+"es": "Zoquete",
+"en": "Klutz"
+},
+"moldBreaker": {
+"es": "Rompemoldes",
+"en": "Mold Breaker"
+},
+"superLuck": {
+"es": "Afortunado",
+"en": "Super Luck"
+},
+"aftermath": {
+"es": "Detonación",
+"en": "Aftermath"
+},
+"anticipation": {
+"es": "Anticipación",
+"en": "Anticipation"
+},
+"forewarn": {
+"es": "Alerta",
+"en": "Forewarn"
+},
+"unaware": {
+"es": "Ignorante",
+"en": "Unaware"
+},
+"tintedLens": {
+"es": "Cromolente",
+"en": "Tinted Lens"
+},
+"filter": {
+"es": "Filtro",
+"en": "Filter"
+},
+"slowStart": {
+"es": "Inicio Lento",
+"en": "Slow Start"
+},
+"scrappy": {
+"es": "Intrépido",
+"en": "Scrappy"
+},
+"stormDrain": {
+"es": "Colector",
+"en": "Storm Drain"
+},
+"iceBody": {
+"es": "Gélido",
+"en": "Ice Body"
+},
+"solidRock": {
+"es": "Roca Sólida",
+"en": "Solid Rock"
+},
+"snowWarning": {
+"es": "Nevada",
+"en": "Snow Warning"
+},
+"honeyGather": {
+"es": "Recogemiel",
+"en": "Honey Gather"
+},
+"frisk": {
+"es": "Cacheo",
+"en": "Frisk"
+},
+"reckless": {
+"es": "Audaz",
+"en": "Reckless"
+},
+"multitype": {
+"es": "Multitipo",
+"en": "Multitype"
+},
+"flowerGift": {
+"es": "Don Floral",
+"en": "Flower Gift"
+},
+"badDreams": {
+"es": "Mal Sueño",
+"en": "Bad Dreams"
+},
+"pickpocket": {
+"es": "Hurto",
+"en": "Pickpocket"
+},
+"sheerForce": {
+"es": "Potencia Bruta",
+"en": "Sheer Force"
+},
+"contrary": {
+"es": "Respondón",
+"en": "Contrary"
+},
+"unnerve": {
+"es": "Nerviosismo",
+"en": "Unnerve"
+},
+"defiant": {
+"es": "Competitivo",
+"en": "Defiant"
+},
+"defeatist": {
+"es": "Flaqueza",
+"en": "Defeatist"
+},
+"cursedBody": {
+"es": "Cuerpo Maldito",
+"en": "Cursed Body"
+},
+"healer": {
+"es": "Alma Cura",
+"en": "Healer"
+},
+"friendGuard": {
+"es": "Compiescolta",
+"en": "Friend Guard"
+},
+"weakArmor": {
+"es": "Armadura Frágil",
+"en": "Weak Armor"
+},
+"heavyMetal": {
+"es": "Metal Pesado",
+"en": "Heavy Metal"
+},
+"lightMetal": {
+"es": "Metal Liviano",
+"en": "Light Metal"
+},
+"multiscale": {
+"es": "Multiescamas",
+"en": "Multiscale"
+},
+"toxicBoost": {
+"es": "Ímpetu Tóxico",
+"en": "Toxic Boost"
+},
+"flareBoost": {
+"es": "Ímpetu Ardiente",
+"en": "Flare Boost"
+},
+"harvest": {
+"es": "Cosecha",
+"en": "Harvest"
+},
+"telepathy": {
+"es": "Telepatía",
+"en": "Telepathy"
+},
+"moody": {
+"es": "Veleta",
+"en": "Moody"
+},
+"overcoat": {
+"es": "Funda",
+"en": "Overcoat"
+},
+"poisonTouch": {
+"es": "Toque Tóxico",
+"en": "Poison Touch"
+},
+"regenerator": {
+"es": "Regeneración",
+"en": "Regenerator"
+},
+"bigPecks": {
+"es": "Sacapecho",
+"en": "Big Pecks"
+},
+"sandRush": {
+"es": "Ímpetu Arena",
+"en": "Sand Rush"
+},
+"wonderSkin": {
+"es": "Piel Milagro",
+"en": "Wonder Skin"
+},
+"analytic": {
+"es": "Cálculo Final",
+"en": "Analytic"
+},
+"illusion": {
+"es": "Ilusión",
+"en": "Illusion"
+},
+"imposter": {
+"es": "Impostor",
+"en": "Imposter"
+},
+"infiltrator": {
+"es": "Allanamiento",
+"en": "Infiltrator"
+},
+"mummy": {
+"es": "Momia",
+"en": "Mummy"
+},
+"moxie": {
+"es": "Autoestima",
+"en": "Moxie"
+},
+"justified": {
+"es": "Justiciero",
+"en": "Justified"
+},
+"rattled": {
+"es": "Cobardía",
+"en": "Rattled"
+},
+"magicBounce": {
+"es": "Espejo Mágico",
+"en": "Magic Bounce"
+},
+"sapSipper": {
+"es": "Herbívoro",
+"en": "Sap Sipper"
+},
+"prankster": {
+"es": "Bromista",
+"en": "Prankster"
+},
+"sandForce": {
+"es": "Poder Arena",
+"en": "Sand Force"
+},
+"ironBarbs": {
+"es": "Punta Acero",
+"en": "Iron Barbs"
+},
+"zenMode": {
+"es": "Modo Daruma",
+"en": "Zen Mode"
+},
+"victoryStar": {
+"es": "Tinovictoria",
+"en": "Victory Star"
+},
+"turboblaze": {
+"es": "Turbollama",
+"en": "Turboblaze"
+},
+"teravolt": {
+"es": "Terravoltaje",
+"en": "Teravolt"
+}
+}

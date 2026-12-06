@@ -24,7 +24,7 @@ import { createFinaleRun } from "../../src/run/debugFinale.js";
 import { createAnimatedSpriteProvider } from "./spriteProvider.js";
 import { activeDictionary, getLanguage, localizeData, t } from "../../src/shared/i18n.js";
 
-const dataFiles = ["balance", "cards", "moves", "species", "typeChart", "enemyProfiles", "startingDeck", "encounters", "items", "heldItems", "region", "campaigns", "story"];
+const dataFiles = ["balance", "cards", "moves", "species", "typeChart", "enemyProfiles", "startingDeck", "encounters", "items", "heldItems", "abilities", "region", "campaigns", "story"];
 
 async function loadData() {
   const entries = await Promise.all(dataFiles.map(async (name) => {
@@ -109,6 +109,7 @@ function starterScreen() {
       h("div", { class: "pname" }, species.name),
       h("div", { class: "types" }, species.types.map(chip)),
       h("div", { class: "starterStats" }, t("PS {hp} · ATQ {atk} · ESP {spa}", { hp: species.stats.hp, atk: species.stats.atk, spa: species.stats.spa })),
+      ctx.data.abilities[species.ability] ? h("div", { class: "abilityTag", title: ctx.data.abilities[species.ability].description }, h("b", {}, `✦ ${ctx.data.abilities[species.ability].name}`), h("small", {}, ctx.data.abilities[species.ability].description)) : null,
       h("ul", { class: "starterMoves" }, species.moves.map((id) => h("li", {}, h("i", { style: `background:${typeColors[ctx.data.moves[id].type]}` }), ctx.data.moves[id].name))));
   };
   return h("section", { class: "window starter" },

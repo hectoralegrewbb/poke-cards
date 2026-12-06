@@ -1,0 +1,2885 @@
+{
+ "overgrow": {
+  "name": "Espesura",
+  "description": "Con menos de la mitad de sus PS, sus técnicas de tipo Planta hacen +50% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "moveType": "grass",
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "blaze": {
+  "name": "Mar Llamas",
+  "description": "Con menos de la mitad de sus PS, sus técnicas de tipo Fuego hacen +50% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "moveType": "fire",
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "torrent": {
+  "name": "Torrente",
+  "description": "Con menos de la mitad de sus PS, sus técnicas de tipo Agua hacen +50% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "moveType": "water",
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "swarm": {
+  "name": "Enjambre",
+  "description": "Con menos de la mitad de sus PS, sus técnicas de tipo Bicho hacen +50% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "moveType": "bug",
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "drizzle": {
+  "name": "Llovizna",
+  "description": "Al empezar el combate invoca lluvia durante 5 turnos (Agua +30%, Fuego −30%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "setWeather",
+      "weather": "rain",
+      "turns": 5
+     }
+    ]
+   }
+  ]
+ },
+ "drought": {
+  "name": "Sequía",
+  "description": "Al empezar el combate invoca sol intenso durante 5 turnos (Fuego +30%, Agua −30%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "setWeather",
+      "weather": "sun",
+      "turns": 5
+     }
+    ]
+   }
+  ]
+ },
+ "sandStream": {
+  "name": "Chorro Arena",
+  "description": "Al empezar el combate desata una tormenta de arena de 5 turnos: daña cada ronda a quien no sea Roca, Tierra o Acero.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "setWeather",
+      "weather": "sand",
+      "turns": 5
+     }
+    ]
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "sand"
+   ]
+  }
+ },
+ "snowWarning": {
+  "name": "Nevada",
+  "description": "Al empezar el combate desata granizo de 5 turnos: daña cada ronda a quien no sea de tipo Hielo.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "setWeather",
+      "weather": "hail",
+      "turns": 5
+     }
+    ]
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "hail"
+   ]
+  }
+ },
+ "cloudNine": {
+  "name": "Aclimatación",
+  "description": "Anula los efectos del clima mientras esté en pie y recibe un 10% menos de daño especial.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.9,
+    "when": {
+     "category": "special"
+    }
+   }
+  ],
+  "flags": {
+   "airLock": true
+  }
+ },
+ "airLock": {
+  "name": "Bucle Aire",
+  "description": "Anula los efectos del clima mientras esté en pie y recibe un 10% menos de daño especial.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.9,
+    "when": {
+     "category": "special"
+    }
+   }
+  ],
+  "flags": {
+   "airLock": true
+  }
+ },
+ "swiftSwim": {
+  "name": "Nado Rápido",
+  "description": "Sus técnicas de Agua hacen +15%. Con lluvia, además reduce 1 sus cooldowns cada turno.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "rain"
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15,
+    "when": {
+     "moveType": "water"
+    }
+   }
+  ]
+ },
+ "chlorophyll": {
+  "name": "Clorofila",
+  "description": "Sus técnicas de Planta hacen +15%. Con sol, además reduce 1 sus cooldowns cada turno.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sun"
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15,
+    "when": {
+     "moveType": "grass"
+    }
+   }
+  ]
+ },
+ "sandRush": {
+  "name": "Ímpetu Arena",
+  "description": "Sus técnicas físicas hacen +10%. Con tormenta de arena reduce 1 sus cooldowns cada turno y no sufre su daño.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sand"
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "sand"
+   ]
+  }
+ },
+ "sandForce": {
+  "name": "Poder Arena",
+  "description": "Sus técnicas de Roca, Tierra y Acero hacen +15% (+35% con tormenta de arena). No sufre daño de arena.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15,
+    "when": {
+     "moveType": [
+      "rock",
+      "ground",
+      "steel"
+     ]
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.17,
+    "when": {
+     "moveType": [
+      "rock",
+      "ground",
+      "steel"
+     ],
+     "weather": "sand"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "sand"
+   ]
+  }
+ },
+ "sandVeil": {
+  "name": "Velo Arena",
+  "description": "Esquiva el 10% de los golpes (25% con tormenta de arena). No sufre daño de arena.",
+  "modifiers": [
+   {
+    "kind": "dodge",
+    "chance": 0.1
+   },
+   {
+    "kind": "dodge",
+    "chance": 0.15,
+    "when": {
+     "weather": "sand"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "sand"
+   ]
+  }
+ },
+ "snowCloak": {
+  "name": "Manto Níveo",
+  "description": "Esquiva el 10% de los golpes (25% con granizo). No sufre daño de granizo.",
+  "modifiers": [
+   {
+    "kind": "dodge",
+    "chance": 0.1
+   },
+   {
+    "kind": "dodge",
+    "chance": 0.15,
+    "when": {
+     "weather": "hail"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "hail"
+   ]
+  }
+ },
+ "rainDish": {
+  "name": "Cura Lluvia",
+  "description": "Al inicio de cada turno recupera un 4% de sus PS (10% con lluvia).",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.04,
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "rain"
+    },
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "iceBody": {
+  "name": "Gélido",
+  "description": "Al inicio de cada turno recupera un 4% de sus PS (10% con granizo). No sufre daño de granizo.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.04,
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "hail"
+    },
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "hail"
+   ]
+  }
+ },
+ "drySkin": {
+  "name": "Piel Seca",
+  "description": "Inmune al Agua: lo cura un 25%. Recibe +25% de daño de Fuego. Con lluvia se cura un 8% por turno; con sol pierde un 6%.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "rain"
+    },
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.08,
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sun"
+    },
+    "effects": [
+     {
+      "type": "selfDamage",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 1.25,
+    "when": {
+     "moveType": "fire"
+    }
+   }
+  ],
+  "immune": [
+   {
+    "moveType": "water",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.25,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "hydration": {
+  "name": "Hidratación",
+  "description": "Al inicio de cada turno tiene un 30% de curarse su estado alterado (siempre con lluvia, y además recupera un 6%).",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true,
+     "noWeather": true
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "rain"
+    },
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     },
+     {
+      "type": "heal",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "solarPower": {
+  "name": "Poder Solar",
+  "description": "Sus técnicas especiales hacen +15%. Con sol hacen +40%, pero pierde un 6% de PS por turno.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sun"
+    },
+    "effects": [
+     {
+      "type": "selfDamage",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15,
+    "when": {
+     "category": "special"
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.22,
+    "when": {
+     "category": "special",
+     "weather": "sun"
+    }
+   }
+  ]
+ },
+ "leafGuard": {
+  "name": "Defensa Hoja",
+  "description": "Al inicio de cada turno tiene un 25% de curarse su estado. Con sol es inmune a los estados alterados.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true
+    },
+    "chance": 0.25,
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": "all",
+    "when": {
+     "weather": "sun"
+    }
+   }
+  ]
+ },
+ "flowerGift": {
+  "name": "Don Floral",
+  "description": "Al inicio de cada turno cura un 2% de PS a todo su equipo (5% con sol).",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.02,
+      "target": "allAllies"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sun"
+    },
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.03,
+      "target": "allAllies"
+     }
+    ]
+   }
+  ]
+ },
+ "forecast": {
+  "name": "Predicción",
+  "description": "Con cualquier clima activo sus técnicas hacen +30%; sin clima, sus técnicas especiales hacen +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "weather": "any"
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "category": "special",
+     "noWeather": true
+    }
+   }
+  ]
+ },
+ "harvest": {
+  "name": "Cosecha",
+  "description": "Al inicio de cada turno tiene un 50% de recuperar un 6% de PS (siempre con sol).",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "noWeather": true
+    },
+    "chance": 0.5,
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "turnStart",
+    "when": {
+     "weather": "sun"
+    },
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.06,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "overcoat": {
+  "name": "Funda",
+  "description": "No sufre daño de arena ni granizo y recibe un 10% menos de daño especial.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.9,
+    "when": {
+     "category": "special"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": true
+  }
+ },
+ "levitate": {
+  "name": "Levitación",
+  "description": "Flota: es inmune a las técnicas de tipo Tierra.",
+  "immune": [
+   {
+    "moveType": "ground"
+   }
+  ]
+ },
+ "voltAbsorb": {
+  "name": "Absorbe Electricidad",
+  "description": "Inmune a las técnicas Eléctricas: en vez de dañarlo, lo curan un 25%.",
+  "immune": [
+   {
+    "moveType": "electric",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.25,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "waterAbsorb": {
+  "name": "Absorbe Agua",
+  "description": "Inmune a las técnicas de Agua: en vez de dañarlo, lo curan un 25%.",
+  "immune": [
+   {
+    "moveType": "water",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.25,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "flashFire": {
+  "name": "Absorbe Fuego",
+  "description": "Inmune al Fuego. Si lo alcanza una técnica de Fuego, sus propias técnicas de Fuego hacen +50% el resto del combate.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "moveType": "fire",
+     "flag": "flashFire"
+    }
+   }
+  ],
+  "immune": [
+   {
+    "moveType": "fire",
+    "effects": [
+     {
+      "type": "flag",
+      "flag": "flashFire",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "lightningRod": {
+  "name": "Pararrayos",
+  "description": "Inmune a lo Eléctrico. Si lo alcanza, sus técnicas especiales hacen +30% el resto del combate.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "category": "special",
+     "flag": "charged"
+    }
+   }
+  ],
+  "immune": [
+   {
+    "moveType": "electric",
+    "effects": [
+     {
+      "type": "flag",
+      "flag": "charged",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "stormDrain": {
+  "name": "Colector",
+  "description": "Inmune al Agua. Si lo alcanza, sus técnicas especiales hacen +30% el resto del combate.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "category": "special",
+     "flag": "charged"
+    }
+   }
+  ],
+  "immune": [
+   {
+    "moveType": "water",
+    "effects": [
+     {
+      "type": "flag",
+      "flag": "charged",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "motorDrive": {
+  "name": "Electromotor",
+  "description": "Inmune a lo Eléctrico: si lo alcanza, reduce 2 sus cooldowns.",
+  "immune": [
+   {
+    "moveType": "electric",
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 2,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "sapSipper": {
+  "name": "Herbívoro",
+  "description": "Inmune a la Planta: si lo alcanza, su ataque sube un 25% el resto del combate.",
+  "immune": [
+   {
+    "moveType": "grass",
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "atk",
+      "mult": 1.25,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "wonderGuard": {
+  "name": "Superguarda",
+  "description": "Solo lo dañan los ataques súper eficaces. El daño de estados y clima sí lo afecta.",
+  "immune": [
+   {
+    "notSuperEffective": true
+   }
+  ]
+ },
+ "thickFat": {
+  "name": "Sebo",
+  "description": "Recibe la mitad de daño de las técnicas de Fuego y de Hielo.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.5,
+    "when": {
+     "moveType": [
+      "fire",
+      "ice"
+     ]
+    }
+   }
+  ]
+ },
+ "heatproof": {
+  "name": "Ignífugo",
+  "description": "Recibe la mitad de daño de las técnicas de Fuego.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.5,
+    "when": {
+     "moveType": "fire"
+    }
+   }
+  ]
+ },
+ "magmaArmor": {
+  "name": "Escudo Magma",
+  "description": "Recibe un 40% menos de daño de Hielo y no sufre daño de granizo.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.6,
+    "when": {
+     "moveType": "ice"
+    }
+   }
+  ],
+  "flags": {
+   "weatherImmune": [
+    "hail"
+   ]
+  }
+ },
+ "damp": {
+  "name": "Humedad",
+  "description": "Recibe un 30% menos de daño de Fuego. Los rivales con Detonación no lo dañan al caer.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.7,
+    "when": {
+     "moveType": "fire"
+    }
+   }
+  ],
+  "flags": {
+   "recoilImmune": true
+  }
+ },
+ "waterVeil": {
+  "name": "Velo Agua",
+  "description": "Inmune a las quemaduras y recibe un 15% menos de daño de Fuego.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "moveType": "fire"
+    }
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": [
+     "burn"
+    ]
+   }
+  ]
+ },
+ "static": {
+  "name": "Electricidad Estática",
+  "description": "Al recibir un golpe físico, 30% de paralizar al atacante.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "status",
+      "status": "paralysis",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "flameBody": {
+  "name": "Cuerpo Llama",
+  "description": "Al recibir un golpe físico, 30% de quemar al atacante.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "status",
+      "status": "burn",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "poisonPoint": {
+  "name": "Punto Tóxico",
+  "description": "Al recibir un golpe físico, 30% de envenenar al atacante.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "status",
+      "status": "poison",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "effectSpore": {
+  "name": "Efecto Espora",
+  "description": "Al recibir un golpe físico, 30% de envenenar o paralizar al atacante.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "randomStatus",
+      "statuses": [
+       "poison",
+       "paralysis"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cuteCharm": {
+  "name": "Gran Encanto",
+  "description": "Al recibir un golpe físico, 30% de que el atacante quede embelesado y pierda su próxima acción.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "status",
+      "status": "flinch",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "roughSkin": {
+  "name": "Piel Tosca",
+  "description": "Quien lo golpea con una técnica física pierde un 12% de sus PS máximos.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "effects": [
+     {
+      "type": "damageAttacker",
+      "fraction": 0.12
+     }
+    ]
+   }
+  ]
+ },
+ "ironBarbs": {
+  "name": "Punta Acero",
+  "description": "Quien lo golpea con una técnica física pierde un 12% de sus PS máximos.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "effects": [
+     {
+      "type": "damageAttacker",
+      "fraction": 0.12
+     }
+    ]
+   }
+  ]
+ },
+ "aftermath": {
+  "name": "Detonación",
+  "description": "Si lo debilitan, el atacante pierde un 25% de sus PS máximos.",
+  "triggers": [
+   {
+    "on": "onFainted",
+    "effects": [
+     {
+      "type": "damageAttacker",
+      "fraction": 0.25
+     }
+    ]
+   }
+  ]
+ },
+ "liquidOoze": {
+  "name": "Lodo Líquido",
+  "description": "Si lo debilitan, el atacante queda envenenado.",
+  "triggers": [
+   {
+    "on": "onFainted",
+    "effects": [
+     {
+      "type": "status",
+      "status": "poison",
+      "target": "attacker"
+     }
+    ]
+   }
+  ]
+ },
+ "mummy": {
+  "name": "Momia",
+  "description": "Quien lo golpea con una técnica física pierde su habilidad y pasa a tener Momia este combate.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "effects": [
+     {
+      "type": "spreadAbility",
+      "abilityId": "mummy"
+     }
+    ]
+   }
+  ]
+ },
+ "cursedBody": {
+  "name": "Cuerpo Maldito",
+  "description": "Al recibir daño, 30% de bloquear 2 turnos la técnica que usó el atacante.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "disableMove",
+      "turns": 2
+     }
+    ]
+   }
+  ]
+ },
+ "pressure": {
+  "name": "Presión",
+  "description": "Intimida con su presencia: quien lo daña ve alargados 1 turno sus cooldowns en curso.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "effects": [
+     {
+      "type": "extendCooldown",
+      "amount": 1
+     }
+    ]
+   }
+  ]
+ },
+ "pickpocket": {
+  "name": "Hurto",
+  "description": "Al recibir un golpe físico roba una carta de energía (los rivales ganan un escudo del 8%).",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "effects": [
+     {
+      "type": "addCards",
+      "cardId": "energyBasic",
+      "amount": 1
+     }
+    ],
+    "enemyEffects": [
+     {
+      "type": "shield",
+      "fraction": 0.08,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "weakArmor": {
+  "name": "Armadura Frágil",
+  "description": "Al recibir un golpe físico baja un 10% su defensa, pero reduce 1 sus cooldowns.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "category": "physical"
+    },
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "def",
+      "mult": 0.9,
+      "target": "self"
+     },
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "justified": {
+  "name": "Justiciero",
+  "description": "Si lo golpea una técnica Siniestra, su ataque sube un 25%. Hace +15% de daño a los tipo Siniestro.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "moveType": "dark"
+    },
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "atk",
+      "mult": 1.25,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15,
+    "when": {
+     "targetType": "dark"
+    }
+   }
+  ]
+ },
+ "rattled": {
+  "name": "Cobardía",
+  "description": "Si lo golpea una técnica de Bicho, Fantasma o Siniestro, reduce 1 sus cooldowns.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "moveType": [
+      "bug",
+      "ghost",
+      "dark"
+     ]
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "angerPoint": {
+  "name": "Irascible",
+  "description": "Si recibe un golpe crítico, sus ataques hacen +50% el resto del combate.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "when": {
+     "crit": true
+    },
+    "effects": [
+     {
+      "type": "flag",
+      "flag": "enraged",
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "flag": "enraged"
+    }
+   }
+  ]
+ },
+ "steadfast": {
+  "name": "Impasible",
+  "description": "Inmune al retroceso. La primera vez que recibe daño en cada combate reduce 1 sus cooldowns.",
+  "triggers": [
+   {
+    "on": "onDamaged",
+    "once": true,
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": [
+     "flinch"
+    ]
+   }
+  ]
+ },
+ "colorChange": {
+  "name": "Cambio Color",
+  "description": "Se adapta: recibe la mitad de daño del mismo tipo que lo golpeó la última vez.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.5,
+    "when": {
+     "lastHitType": true
+    }
+   }
+  ]
+ },
+ "stench": {
+  "name": "Hedor",
+  "description": "Sus ataques tienen un 15% de provocar retroceso.",
+  "triggers": [
+   {
+    "on": "onHit",
+    "chance": 0.15,
+    "effects": [
+     {
+      "type": "status",
+      "status": "flinch",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "poisonTouch": {
+  "name": "Toque Tóxico",
+  "description": "Sus golpes físicos tienen un 30% de envenenar.",
+  "triggers": [
+   {
+    "on": "onHit",
+    "when": {
+     "category": "physical"
+    },
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "status",
+      "status": "poison",
+      "target": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "moxie": {
+  "name": "Autoestima",
+  "description": "Cada vez que debilita a un rival, su ataque sube un 20%.",
+  "triggers": [
+   {
+    "on": "onKO",
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "atk",
+      "mult": 1.2,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "sereneGrace": {
+  "name": "Dicha",
+  "description": "Duplica la probabilidad de los efectos secundarios de sus técnicas.",
+  "flags": {
+   "effectChanceMult": 2
+  }
+ },
+ "sheerForce": {
+  "name": "Potencia Bruta",
+  "description": "Sus técnicas con efecto secundario hacen +30%, pero pierden ese efecto.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "hasEffects": true
+    }
+   }
+  ],
+  "flags": {
+   "sheerForce": true
+  }
+ },
+ "hugePower": {
+  "name": "Potencia",
+  "description": "Sus técnicas físicas hacen +40% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.4,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ]
+ },
+ "purePower": {
+  "name": "Energía Pura",
+  "description": "Sus técnicas físicas hacen +40% de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.4,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ]
+ },
+ "hustle": {
+  "name": "Entusiasmo",
+  "description": "Sus técnicas físicas hacen +30%, pero sus críticos son más difíciles (una moneda más).",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "category": "physical"
+    }
+   },
+   {
+    "kind": "critCoins",
+    "amount": 1
+   }
+  ]
+ },
+ "guts": {
+  "name": "Agallas",
+  "description": "Con un estado alterado sus técnicas físicas hacen +50% y la quemadura no le baja el daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "category": "physical",
+     "hasStatus": true
+    }
+   }
+  ],
+  "flags": {
+   "ignoreBurn": true
+  }
+ },
+ "toxicBoost": {
+  "name": "Ímpetu Tóxico",
+  "description": "Envenenado, sus técnicas físicas hacen +50%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "category": "physical",
+     "status": "poison"
+    }
+   }
+  ]
+ },
+ "flareBoost": {
+  "name": "Ímpetu Ardiente",
+  "description": "Quemado, sus técnicas especiales hacen +50%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "category": "special",
+     "status": "burn"
+    }
+   }
+  ]
+ },
+ "technician": {
+  "name": "Experto",
+  "description": "Sus técnicas de poder 6 o menos hacen +50%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "maxPower": 6
+    }
+   }
+  ]
+ },
+ "skillLink": {
+  "name": "Encadenado",
+  "description": "Sus técnicas sin costo ganan +3 de poder (golpea una y otra vez).",
+  "static": [
+   {
+    "kind": "power",
+    "amount": 3,
+    "maxCost": 0
+   }
+  ]
+ },
+ "ironFist": {
+  "name": "Puño Férreo",
+  "description": "Sus técnicas de puño hacen +30% y las de Lucha +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.3,
+    "when": {
+     "moveTag": "punch"
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "moveType": "fighting"
+    }
+   }
+  ]
+ },
+ "reckless": {
+  "name": "Audaz",
+  "description": "Sus técnicas físicas de costo 2 o más hacen +25%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.25,
+    "when": {
+     "category": "physical",
+     "minCost": 2
+    }
+   }
+  ]
+ },
+ "rockHead": {
+  "name": "Cabeza Roca",
+  "description": "No sufre daño de retroceso (Vidasfera, Piel Tosca, Casco Dentado...) y sus técnicas físicas de costo 2+ hacen +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "category": "physical",
+     "minCost": 2
+    }
+   }
+  ],
+  "flags": {
+   "recoilImmune": true
+  }
+ },
+ "adaptability": {
+  "name": "Adaptable",
+  "description": "Sus técnicas de su propio tipo hacen +33% extra (bonificación de tipo ×2).",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.33,
+    "when": {
+     "stab": true
+    }
+   }
+  ]
+ },
+ "multitype": {
+  "name": "Multitipo",
+  "description": "Todas sus técnicas reciben la bonificación de tipo propio.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "stab": false
+    }
+   }
+  ]
+ },
+ "tintedLens": {
+  "name": "Cromolente",
+  "description": "Sus técnicas poco eficaces hacen +60%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.6,
+    "when": {
+     "notVeryEffective": true
+    }
+   }
+  ]
+ },
+ "sniper": {
+  "name": "Francotirador",
+  "description": "Sus golpes críticos hacen +50% extra.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "crit": true
+    }
+   }
+  ]
+ },
+ "superLuck": {
+  "name": "Afortunado",
+  "description": "Sus críticos son más probables (una moneda menos).",
+  "modifiers": [
+   {
+    "kind": "critCoins",
+    "amount": -1
+   }
+  ]
+ },
+ "compoundEyes": {
+  "name": "Ojo Compuesto",
+  "description": "Precisión afinada: críticos más probables (una moneda menos).",
+  "modifiers": [
+   {
+    "kind": "critCoins",
+    "amount": -1
+   }
+  ]
+ },
+ "analytic": {
+  "name": "Cálculo Final",
+  "description": "Hace +25% de daño a los rivales que ya están heridos.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.25,
+    "when": {
+     "targetDamaged": true
+    }
+   }
+  ]
+ },
+ "rivalry": {
+  "name": "Rivalidad",
+  "description": "Hace +25% de daño a rivales que comparten un tipo con él y −10% al resto.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.25,
+    "when": {
+     "targetSharesType": true
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 0.9,
+    "when": {
+     "targetSharesType": false
+    }
+   }
+  ]
+ },
+ "magnetPull": {
+  "name": "Imán",
+  "description": "Hace +50% de daño a los tipo Acero.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.5,
+    "when": {
+     "targetType": "steel"
+    }
+   }
+  ]
+ },
+ "scrappy": {
+  "name": "Intrépido",
+  "description": "Sus técnicas Normales y de Lucha alcanzan a los Fantasma; las Normales hacen +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "moveType": "normal"
+    }
+   }
+  ],
+  "flags": {
+   "scrappy": true
+  }
+ },
+ "normalize": {
+  "name": "Normalidad",
+  "description": "Todas sus técnicas son neutras contra cualquier tipo (sin debilidades ni inmunidades) y hacen +15%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.15
+   }
+  ],
+  "flags": {
+   "normalize": true
+  }
+ },
+ "slowStart": {
+  "name": "Inicio Lento",
+  "description": "Tarda en arrancar: sus ataques hacen la mitad de daño en los 2 primeros turnos.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 0.5,
+    "when": {
+     "turnBelow": 3
+    }
+   }
+  ]
+ },
+ "defeatist": {
+  "name": "Flaqueza",
+  "description": "Con menos de la mitad de PS, sus ataques hacen la mitad de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 0.5,
+    "when": {
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "zenMode": {
+  "name": "Modo Daruma",
+  "description": "Con menos de la mitad de PS entra en Modo Daruma: técnicas especiales +40% y recibe un 20% menos de daño.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.4,
+    "when": {
+     "category": "special",
+     "hpBelow": 0.5
+    }
+   },
+   {
+    "kind": "damageTaken",
+    "mult": 0.8,
+    "when": {
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "plus": {
+  "name": "Más",
+  "description": "Técnicas especiales +10% (+30% si un aliado tiene Más o Menos).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "flagIfAlly",
+      "flag": "partner",
+      "abilities": [
+       "plus",
+       "minus"
+      ]
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "category": "special"
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.18,
+    "when": {
+     "category": "special",
+     "flag": "partner"
+    }
+   }
+  ]
+ },
+ "minus": {
+  "name": "Menos",
+  "description": "Técnicas especiales +10% (+30% si un aliado tiene Más o Menos).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "flagIfAlly",
+      "flag": "partner",
+      "abilities": [
+       "plus",
+       "minus"
+      ]
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "category": "special"
+    }
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 1.18,
+    "when": {
+     "category": "special",
+     "flag": "partner"
+    }
+   }
+  ]
+ },
+ "klutz": {
+  "name": "Zoquete",
+  "description": "No puede usar objetos equipables, pero sus ataques hacen +20%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.2
+   }
+  ],
+  "flags": {
+   "klutz": true
+  }
+ },
+ "stall": {
+  "name": "Rezagado",
+  "description": "Lento pero firme: recibe un 20% menos de daño y hace un 10% menos.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.8
+   },
+   {
+    "kind": "damageDealt",
+    "mult": 0.9
+   }
+  ]
+ },
+ "unburden": {
+  "name": "Liviano",
+  "description": "Si no lleva objeto equipado, reduce 1 sus cooldowns al inicio de cada turno.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "noHeldItem": true
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "bigPecks": {
+  "name": "Sacapecho",
+  "description": "No le pueden bajar la defensa y sus técnicas Voladoras hacen +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "moveType": "flying"
+    }
+   }
+  ],
+  "flags": {
+   "statDropImmune": [
+    "def"
+   ]
+  }
+ },
+ "hyperCutter": {
+  "name": "Corte Fuerte",
+  "description": "No le pueden bajar el ataque y sus técnicas físicas ganan +1 de poder.",
+  "static": [
+   {
+    "kind": "power",
+    "amount": 1,
+    "category": "physical"
+   }
+  ],
+  "flags": {
+   "statDropImmune": [
+    "atk"
+   ]
+  }
+ },
+ "battleArmor": {
+  "name": "Armadura Batalla",
+  "description": "No recibe golpes críticos y reduce 1 el daño de cada golpe.",
+  "modifiers": [
+   {
+    "kind": "flatReduction",
+    "amount": 1
+   }
+  ],
+  "flags": {
+   "critImmune": true
+  }
+ },
+ "shellArmor": {
+  "name": "Caparazón",
+  "description": "No recibe golpes críticos y reduce 1 el daño de cada golpe.",
+  "modifiers": [
+   {
+    "kind": "flatReduction",
+    "amount": 1
+   }
+  ],
+  "flags": {
+   "critImmune": true
+  }
+ },
+ "sturdy": {
+  "name": "Robustez",
+  "description": "Si un golpe lo debilitaría con los PS al máximo, queda con 1 PS (una vez por combate).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "focusSash",
+      "target": "self",
+      "label": "sturdy"
+     }
+    ]
+   }
+  ]
+ },
+ "filter": {
+  "name": "Filtro",
+  "description": "Recibe un 25% menos de daño de los ataques súper eficaces.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.75,
+    "when": {
+     "superEffective": true
+    }
+   }
+  ]
+ },
+ "solidRock": {
+  "name": "Roca Sólida",
+  "description": "Recibe un 25% menos de daño de los ataques súper eficaces.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.75,
+    "when": {
+     "superEffective": true
+    }
+   }
+  ]
+ },
+ "multiscale": {
+  "name": "Multiescamas",
+  "description": "Con los PS al máximo recibe la mitad de daño.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.5,
+    "when": {
+     "fullHp": true
+    }
+   }
+  ]
+ },
+ "marvelScale": {
+  "name": "Escama Especial",
+  "description": "Con un estado alterado recibe un 33% menos de daño físico.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.67,
+    "when": {
+     "category": "physical",
+     "hasStatus": true
+    }
+   }
+  ]
+ },
+ "heavyMetal": {
+  "name": "Metal Pesado",
+  "description": "Recibe un 15% menos de daño físico.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ]
+ },
+ "lightMetal": {
+  "name": "Metal Liviano",
+  "description": "Ligero: en los turnos pares reduce 1 sus cooldowns.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "evenTurn": true
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "stickyHold": {
+  "name": "Viscosidad",
+  "description": "Su cuerpo pegajoso amortigua: recibe un 15% menos de daño físico.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ]
+ },
+ "soundproof": {
+  "name": "Insonorizar",
+  "description": "Inmune al retroceso y recibe un 15% menos de daño especial.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "category": "special"
+    }
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": [
+     "flinch"
+    ]
+   }
+  ]
+ },
+ "telepathy": {
+  "name": "Telepatía",
+  "description": "Anticipa los ataques en grupo: recibe un 30% menos de daño de técnicas de área.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.7,
+    "when": {
+     "spread": true
+    }
+   }
+  ]
+ },
+ "illusion": {
+  "name": "Ilusión",
+  "description": "Engaña al rival: el primer golpe que recibe en cada combate hace la mitad de daño.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.5,
+    "when": {
+     "firstHitTaken": true
+    }
+   }
+  ]
+ },
+ "runAway": {
+  "name": "Fuga",
+  "description": "Escurridizo: con menos de la mitad de PS esquiva el 15% de los golpes.",
+  "modifiers": [
+   {
+    "kind": "dodge",
+    "chance": 0.15,
+    "when": {
+     "hpBelow": 0.5
+    }
+   }
+  ]
+ },
+ "tangledFeet": {
+  "name": "Tumbos",
+  "description": "Con menos de la mitad de PS o con un estado alterado esquiva el 20% de los golpes.",
+  "modifiers": [
+   {
+    "kind": "dodge",
+    "chance": 0.2,
+    "when": {
+     "hpBelow": 0.5
+    }
+   },
+   {
+    "kind": "dodge",
+    "chance": 0.2,
+    "when": {
+     "hasStatus": true
+    }
+   }
+  ]
+ },
+ "quickFeet": {
+  "name": "Pies Rápidos",
+  "description": "Con un estado alterado reduce 1 sus cooldowns cada turno y recibe un 15% menos de daño.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "hasStatus": true
+    }
+   }
+  ]
+ },
+ "noGuard": {
+  "name": "Indefenso",
+  "description": "Todo golpe entra: nadie esquiva sus ataques ni los que recibe, y sus críticos son más probables (una moneda menos).",
+  "modifiers": [
+   {
+    "kind": "critCoins",
+    "amount": -1
+   }
+  ],
+  "flags": {
+   "noGuard": true
+  }
+ },
+ "keenEye": {
+  "name": "Vista Lince",
+  "description": "Sus ataques ignoran la mitad del escudo del rival.",
+  "flags": {
+   "shieldPierce": 0.5
+  }
+ },
+ "infiltrator": {
+  "name": "Allanamiento",
+  "description": "Sus ataques ignoran por completo el escudo del rival.",
+  "flags": {
+   "shieldPierce": 1
+  }
+ },
+ "moldBreaker": {
+  "name": "Rompemoldes",
+  "description": "Sus ataques ignoran las habilidades defensivas del rival (inmunidades, reducciones, esquivas).",
+  "flags": {
+   "moldBreaker": true
+  }
+ },
+ "turboblaze": {
+  "name": "Turbollama",
+  "description": "Sus ataques ignoran las habilidades defensivas del rival (inmunidades, reducciones, esquivas). Fuego +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "moveType": "fire"
+    }
+   }
+  ],
+  "flags": {
+   "moldBreaker": true
+  }
+ },
+ "teravolt": {
+  "name": "Terravoltaje",
+  "description": "Sus ataques ignoran las habilidades defensivas del rival (inmunidades, reducciones, esquivas). Eléctrico +10%.",
+  "modifiers": [
+   {
+    "kind": "damageDealt",
+    "mult": 1.1,
+    "when": {
+     "moveType": "electric"
+    }
+   }
+  ],
+  "flags": {
+   "moldBreaker": true
+  }
+ },
+ "unaware": {
+  "name": "Ignorante",
+  "description": "Ignora las subidas y bajadas de estadísticas de sus rivales.",
+  "flags": {
+   "unaware": true
+  }
+ },
+ "magicGuard": {
+  "name": "Muro Mágico",
+  "description": "Solo recibe daño de ataques directos: inmune a estados, clima y retroceso como fuente de daño.",
+  "flags": {
+   "indirectImmune": true
+  }
+ },
+ "magicBounce": {
+  "name": "Espejo Mágico",
+  "description": "Devuelve al rival los estados alterados que intente provocarle.",
+  "flags": {
+   "magicBounce": true
+  }
+ },
+ "friendGuard": {
+  "name": "Compiescolta",
+  "description": "Al empezar el combate, el resto de su equipo pasa a recibir un 15% menos de daño.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "teamDamageTaken",
+      "mult": 0.85
+     }
+    ]
+   }
+  ]
+ },
+ "immunity": {
+  "name": "Inmunidad",
+  "description": "Inmune al veneno y recibe un 15% menos de daño de Veneno.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.85,
+    "when": {
+     "moveType": "poison"
+    }
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": [
+     "poison"
+    ]
+   }
+  ]
+ },
+ "limber": {
+  "name": "Flexibilidad",
+  "description": "Inmune a la parálisis y recibe un 10% menos de daño físico.",
+  "modifiers": [
+   {
+    "kind": "damageTaken",
+    "mult": 0.9,
+    "when": {
+     "category": "physical"
+    }
+   }
+  ],
+  "statusGuard": [
+   {
+    "statuses": [
+     "paralysis"
+    ]
+   }
+  ]
+ },
+ "insomnia": {
+  "name": "Insomnio",
+  "description": "Nunca pierde su acción: inmune a la parálisis y al retroceso.",
+  "statusGuard": [
+   {
+    "statuses": [
+     "paralysis",
+     "flinch"
+    ]
+   }
+  ]
+ },
+ "vitalSpirit": {
+  "name": "Espíritu Vital",
+  "description": "Nunca pierde su acción: inmune a la parálisis y al retroceso.",
+  "statusGuard": [
+   {
+    "statuses": [
+     "paralysis",
+     "flinch"
+    ]
+   }
+  ]
+ },
+ "innerFocus": {
+  "name": "Fuerza Mental",
+  "description": "Inmune al retroceso y no le pueden bajar el ataque.",
+  "statusGuard": [
+   {
+    "statuses": [
+     "flinch"
+    ]
+   }
+  ],
+  "flags": {
+   "statDropImmune": [
+    "atk"
+   ]
+  }
+ },
+ "oblivious": {
+  "name": "Despiste",
+  "description": "Despistado: no le afectan el retroceso ni las bajadas de ataque.",
+  "statusGuard": [
+   {
+    "statuses": [
+     "flinch"
+    ]
+   }
+  ],
+  "flags": {
+   "statDropImmune": [
+    "atk"
+   ]
+  }
+ },
+ "ownTempo": {
+  "name": "Ritmo Propio",
+  "description": "Va a su ritmo: inmune al retroceso y nadie puede alargar ni bloquear sus cooldowns.",
+  "statusGuard": [
+   {
+    "statuses": [
+     "flinch"
+    ]
+   }
+  ],
+  "flags": {
+   "cooldownLock": true
+  }
+ },
+ "suctionCups": {
+  "name": "Ventosas",
+  "description": "Bien agarrado: no le bajan las estadísticas ni le alargan o bloquean los cooldowns.",
+  "flags": {
+   "statDropImmune": true,
+   "cooldownLock": true
+  }
+ },
+ "shieldDust": {
+  "name": "Polvo Escudo",
+  "description": "Inmune a los estados alterados y al retroceso.",
+  "statusGuard": [
+   {
+    "statuses": "all"
+   }
+  ]
+ },
+ "wonderSkin": {
+  "name": "Piel Milagro",
+  "description": "Tiene un 50% de resistir cualquier estado alterado.",
+  "statusGuard": [
+   {
+    "statuses": "all",
+    "chance": 0.5
+   }
+  ]
+ },
+ "clearBody": {
+  "name": "Cuerpo Puro",
+  "description": "Los rivales no pueden bajarle las estadísticas.",
+  "flags": {
+   "statDropImmune": true
+  }
+ },
+ "whiteSmoke": {
+  "name": "Humo Blanco",
+  "description": "Los rivales no pueden bajarle las estadísticas.",
+  "flags": {
+   "statDropImmune": true
+  }
+ },
+ "naturalCure": {
+  "name": "Cura Natural",
+  "description": "Al inicio de cada turno se cura su estado alterado.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true
+    },
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "shedSkin": {
+  "name": "Mudar",
+  "description": "Al inicio de cada turno tiene un 33% de curarse su estado alterado.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true
+    },
+    "chance": 0.33,
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "earlyBird": {
+  "name": "Madrugar",
+  "description": "Al inicio de cada turno tiene un 50% de curarse su estado alterado.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hasStatus": true
+    },
+    "chance": 0.5,
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "healer": {
+  "name": "Alma Cura",
+  "description": "Al inicio de cada turno tiene un 30% de curar el estado de todo su equipo.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "chance": 0.3,
+    "effects": [
+     {
+      "type": "cureStatus",
+      "target": "allAllies"
+     }
+    ]
+   }
+  ]
+ },
+ "synchronize": {
+  "name": "Sincronía",
+  "description": "Si un rival le provoca un estado, el rival lo sufre también. Al empezar el combate roba 1 carta (los rivales ganan escudo del 8%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "drawCards",
+      "amount": 1
+     }
+    ],
+    "enemyEffects": [
+     {
+      "type": "shield",
+      "fraction": 0.08,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "flags": {
+   "synchronize": true
+  }
+ },
+ "poisonHeal": {
+  "name": "Antídoto natural",
+  "description": "El veneno lo cura un 8% por turno en vez de dañarlo.",
+  "flags": {
+   "poisonHeal": true
+  }
+ },
+ "badDreams": {
+  "name": "Mal Sueño",
+  "description": "Al inicio de cada turno, los rivales con estado alterado pierden un 8% de sus PS.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "damageStatused",
+      "fraction": 0.08,
+      "target": "allEnemies"
+     }
+    ]
+   }
+  ]
+ },
+ "intimidate": {
+  "name": "Intimidación",
+  "description": "Al empezar el combate baja un 15% el ataque de todos los rivales.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "atk",
+      "mult": 0.85,
+      "target": "allEnemies"
+     }
+    ]
+   }
+  ]
+ },
+ "download": {
+  "name": "Descarga",
+  "description": "Al empezar el combate sube un 25% el ataque que mejor entra contra las defensas rivales.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "download",
+      "mult": 1.25
+     }
+    ]
+   }
+  ]
+ },
+ "simple": {
+  "name": "Simple",
+  "description": "Los cambios de estadísticas le afectan el doble (para bien y para mal). Al empezar el combate su ataque sube un 10%.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "statMod",
+      "stat": "atk",
+      "mult": 1.1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "flags": {
+   "simple": true
+  }
+ },
+ "contrary": {
+  "name": "Respondón",
+  "description": "Los cambios de estadísticas le afectan al revés: lo que debería bajarlas, las sube.",
+  "flags": {
+   "contrary": true
+  }
+ },
+ "defiant": {
+  "name": "Competitivo",
+  "description": "Cuando un rival le baja una estadística, su ataque sube un 25%.",
+  "flags": {
+   "defiant": true
+  }
+ },
+ "moody": {
+  "name": "Veleta",
+  "description": "Al inicio de cada turno una estadística sube un 30% y otra baja un 10%.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "moody"
+     }
+    ]
+   }
+  ]
+ },
+ "speedBoost": {
+  "name": "Impulso",
+  "description": "Al inicio de cada turno reduce 1 el cooldown de sus técnicas.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "trace": {
+  "name": "Calco",
+  "description": "Al empezar el combate copia la habilidad de un rival al azar.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "traceAbility"
+     }
+    ]
+   }
+  ]
+ },
+ "imposter": {
+  "name": "Impostor",
+  "description": "Al empezar el combate se transforma: copia la habilidad y las estadísticas de un rival al azar.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "transform"
+     }
+    ]
+   }
+  ]
+ },
+ "truant": {
+  "name": "Ausente",
+  "description": "Holgazán: pierde su acción en los turnos pares.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "evenTurn": true
+    },
+    "effects": [
+     {
+      "type": "loseAction"
+     }
+    ]
+   }
+  ]
+ },
+ "shadowTag": {
+  "name": "Sombra Trampa",
+  "description": "Al empezar el combate atrapa a los rivales: sus técnicas de costo 2 o más quedan bloqueadas 2 turnos.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "lockMoves",
+      "turns": 2,
+      "minCost": 2,
+      "target": "allEnemies"
+     }
+    ]
+   }
+  ]
+ },
+ "arenaTrap": {
+  "name": "Trampa Arena",
+  "description": "Al empezar el combate atrapa a los rivales: sus técnicas de costo 2 o más quedan bloqueadas 1 turno.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "lockMoves",
+      "turns": 1,
+      "minCost": 2,
+      "target": "allEnemies"
+     }
+    ]
+   }
+  ]
+ },
+ "unnerve": {
+  "name": "Nerviosismo",
+  "description": "Al empezar el combate pone nerviosos a los rivales: pierden su Baya Zidra y su Banda Focus preparadas.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "unnerve",
+      "target": "allEnemies"
+     }
+    ]
+   }
+  ]
+ },
+ "prankster": {
+  "name": "Bromista",
+  "description": "Sus técnicas de estado cuestan 1 menos. Los rivales con Bromista reducen 1 sus cooldowns en los turnos pares.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "evenTurn": true,
+     "side": "enemy"
+    },
+    "effects": [
+     {
+      "type": "reduceCooldown",
+      "amount": 1,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "static": [
+   {
+    "kind": "cost",
+    "amount": -1,
+    "category": "status",
+    "minCost": 1
+   }
+  ]
+ },
+ "illuminate": {
+  "name": "Iluminación",
+  "description": "Ilumina el campo: empieza el combate con una moneda de la suerte (los rivales, con escudo del 10%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "luckyCoin",
+      "amount": 1
+     }
+    ],
+    "enemyEffects": [
+     {
+      "type": "shield",
+      "fraction": 0.1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "frisk": {
+  "name": "Cacheo",
+  "description": "Cachea al rival: roba 1 carta al empezar el combate (los rivales ganan escudo del 8%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "drawCards",
+      "amount": 1
+     }
+    ],
+    "enemyEffects": [
+     {
+      "type": "shield",
+      "fraction": 0.08,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "forewarn": {
+  "name": "Alerta",
+  "description": "Presiente la amenaza: al empezar el combate roba 1 carta y gana una moneda de la suerte (los rivales, escudo del 10%).",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "drawCards",
+      "amount": 1
+     },
+     {
+      "type": "luckyCoin",
+      "amount": 1
+     }
+    ],
+    "enemyEffects": [
+     {
+      "type": "shield",
+      "fraction": 0.1,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "anticipation": {
+  "name": "Anticipación",
+  "description": "Presiente el peligro: empieza cada combate con un escudo del 12% de sus PS.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "shield",
+      "fraction": 0.12,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "pickup": {
+  "name": "Recogida",
+  "description": "Recoge cosas por el camino: el equipo gana un 10% más de oro.",
+  "modifiers": [
+   {
+    "kind": "goldMult",
+    "mult": 1.1
+   }
+  ]
+ },
+ "honeyGather": {
+  "name": "Recogemiel",
+  "description": "Junta miel: el equipo gana un 10% más de oro y cura un 3% de PS al empezar cada combate.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.03,
+      "target": "self"
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "goldMult",
+    "mult": 1.1
+   }
+  ]
+ },
+ "gluttony": {
+  "name": "Gula",
+  "description": "Si empieza un turno con menos de la mitad de PS, se cura un 15% (una vez por combate).",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "when": {
+     "hpBelow": 0.5
+    },
+    "once": true,
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.15,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "regenerator": {
+  "name": "Regeneración",
+  "description": "Al inicio de cada turno recupera un 4% de PS y, al ganar un combate, un 15% más.",
+  "triggers": [
+   {
+    "on": "turnStart",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.04,
+      "target": "self"
+     }
+    ]
+   },
+   {
+    "on": "onVictory",
+    "effects": [
+     {
+      "type": "heal",
+      "fraction": 0.15,
+      "target": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "victoryStar": {
+  "name": "Tinovictoria",
+  "description": "Estrella de la victoria: críticos más probables (una moneda menos) y el equipo empieza con una moneda de la suerte.",
+  "triggers": [
+   {
+    "on": "combatStart",
+    "effects": [
+     {
+      "type": "luckyCoin",
+      "amount": 1
+     }
+    ]
+   }
+  ],
+  "modifiers": [
+   {
+    "kind": "critCoins",
+    "amount": -1
+   }
+  ]
+ }
+}

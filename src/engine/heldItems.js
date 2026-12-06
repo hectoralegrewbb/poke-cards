@@ -1,20 +1,11 @@
+import { conditionHolds } from "./conditions.js";
 // Objetos equipables (data/heldItems.json): cada Pokémon lleva uno, único por corrida. Este módulo es puro:
 // solo calcula multiplicadores y consulta datos. Los efectos con consecuencias (curar, escudo...) viven en heldTriggers.js.
 
+// Zoquete (klutz): el portador no puede aprovechar su objeto equipado.
 export function getHeldItem(heldItems, pokemon) {
+  if ((pokemon?.passiveOverride ?? pokemon?.passive)?.flags?.klutz) return null;
   return pokemon?.heldItem && heldItems ? heldItems[pokemon.heldItem] ?? null : null;
-}
-
-function conditionHolds(when = {}, { holder, move, typeMultiplier, stab, isCrit }) {
-  if (when.category && move?.category !== when.category) return false;
-  if (when.superEffective && !(typeMultiplier > 1)) return false;
-  if (when.stab && !stab) return false;
-  if (when.crit && !isCrit) return false;
-  if (when.hpBelow !== undefined && !(holder.hp / holder.maxHp < when.hpBelow)) return false;
-  if (when.minCost !== undefined && !(move?.cost >= when.minCost)) return false;
-  if (when.maxCost !== undefined && !(move?.cost <= when.maxCost)) return false;
-  if (when.firstAttack && holder.heldState?.struck) return false;
-  return true;
 }
 
 function modifiersOf(heldItems, pokemon, kind) {

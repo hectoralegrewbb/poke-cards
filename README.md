@@ -1,3 +1,5 @@
+> **v0.13 · Habilidades:** las 164 habilidades oficiales de Gen I–V (una por especie; los variocolores traen la oculta), también en los rivales; clima (lluvia, sol, arena, granizo); dificultad general ~10% más baja y correcciones varias. Ver [`docs/CHANGELOG-v0.13.md`](docs/CHANGELOG-v0.13.md).
+>
 > **v0.12.2:** 24 retratos pixel art de Amelie; los sprites de cartas se retiran (vuelven al diseño con iconos). Ver [`docs/CHANGELOG-v0.12.md`](docs/CHANGELOG-v0.12.md).
 >
 > **v0.12 · Pokémon Dream:** nuevo nombre, inglés completo con selector de idioma, texto que se escribe con velocidad ajustable, personajes que se presentan, más historia de Amelie y Lina, tutor con ataques de cobertura para todos y Pokémon caminando en la portada. Ver [`docs/CHANGELOG-v0.12.md`](docs/CHANGELOG-v0.12.md).
@@ -49,11 +51,11 @@ Al iniciar elegís una de dos campañas. **No son dificultades**: las dificultad
 
 | Modalidad | PS enemigos | Stats enemigos | Recursos iniciales |
 | --- | --- | --- | --- |
-| Explorador | ×0,82 | ×0,90 | +30 oro, +2 bayas |
-| Entrenador (base) | ×1,00 | ×1,00 | Estándar |
-| Veterano | ×1,17 | ×1,10 | −10 oro |
+| Explorador | ×0,75 | ×0,86 | +30 oro, +2 bayas |
+| Entrenador (base) | ×0,92 | ×0,95 | Estándar |
+| Veterano | ×1,08 | ×1,05 | −10 oro |
 
-El ajuste es un multiplicador de las escalas de la campaña, derivadas inicialmente de `data/region.json`: no cambia la IA, las reglas de captura, la EXP ni los enfriamientos. **Son presets iniciales, no un balance validado estadísticamente**. El indicador de modo aparece en el mapa. El guardado local automático permite cerrar y reanudar desde la portada; conserva el estado RNG incluso en combate (requiere que el navegador permita `localStorage`).
+El ajuste es un multiplicador de las escalas de la campaña, derivadas inicialmente de `data/region.json`: no cambia la IA, las reglas de captura, la EXP ni los enfriamientos. Calibrados con el bot de referencia (`scripts/balanceReport.js`): en v0.13 Entrenador gana al campeón ~27% (regional) / ~36% (global). El indicador de modo aparece en el mapa. El guardado local automático permite cerrar y reanudar desde la portada; conserva el estado RNG incluso en combate (requiere que el navegador permita `localStorage`).
 
 La interfaz incorpora guías de 3 pasos, objetivos de tramo, indicadores de peligro/recompensa, foco de teclado y feedback visual; las cartas se pueden jugar con clic o arrastrando.
 
@@ -106,8 +108,8 @@ Estas son **adaptaciones para el roguelike**, no una réplica exacta de probabil
 ## Habilidades, pasivas y efectos temporales
 
 - **Técnicas de apoyo con efecto sobre las reglas:** *Agilidad* baja 1 el cooldown de todo el equipo; *Espacio raro* hace que las técnicas de costo 1+ cuesten 1 menos durante 5 turnos; *Danza espada*/*Maquinación* suman +3 de poder físico/especial 3 turnos; *Carga* agrega 2 energías a la mano; *Descanso* cura; etc. Los efectos activos aparecen como chips bajo la barra superior (nombre · turnos restantes).
-- **Pasivas por tipo (v0.7):** las especies finales (sin evolución siguiente, no legendarias, fuerza mínima) reciben una pasiva temática según su primer tipo (`scripts/typePassives.js`). Las curadas a mano no se pisan. Al activarse una pasiva aparece su nombre sobre el Pokémon.
-- **Pasivas por especie** (se ven al elegir al Pokémon y en el tooltip del casillero): `turnStart` (curar, escudo, robar, bajar cooldowns), `combatStart` (escudo inicial, moneda de la suerte) y `static` (modificadores permanentes de costo o poder, p. ej. Técnico: +2 a técnicas sin costo).
+- **Habilidades (v0.13):** cada especie tiene su habilidad oficial de Gen I–V (`data/abilities.json`, 164 en total, generadas con `tools/buildAbilities.py`); los variocolores reciben la oculta/secundaria (`altAbility`). Los rivales también las usan. Se ven al elegir inicial, al capturar, en el panel de equipo (tocá el nombre) y, al apuntar a un rival, debajo de las técnicas. Disparadores: `combatStart`, `turnStart`, `onHit`, `onDamaged`, `onKO`, `onFainted`, `onVictory`; condiciones compartidas con los objetos equipables (`src/engine/conditions.js`).
+- **Clima:** Llovizna/Sequía/Chorro arena/Nevada lo invocan por 5 turnos. Lluvia: agua ×1,3, fuego ×0,7 (sol al revés). Arena/granizo: 5% de PS por turno a quien no sea inmune. Bucle aire lo anula.
 - Todo esto vive en `src/engine/modifiers.js` + registro de efectos (`registerEffect`), así que sumar uno nuevo es agregar datos o una función, sin tocar el combate.
 
 **Cuánto pega un golpe:** (poder + refuerzo de cartas) × relación de stats (0.5–2) × STAB 1.5 × tipo × crítico 1.5. El refuerzo es plano (+3 por carta, +6 con Comodín, hasta 3 cartas), así que sobre una técnica de poder 4 pesa muchísimo. Se ajusta en `data/balance.json` (`attackBoostPerCard`, `maxBoostCardsPerAttack`).

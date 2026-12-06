@@ -1,5 +1,4 @@
 import { ensureOwnTypeMoves } from './moveRules.js';
-import { assignTypePassives } from './typePassives.js';
 
 // Importador puro de datos de PokeAPI: sin IO y sin efectos colaterales.
 // Normaliza las primeras 649 especies al sistema simplificado de cartas.
@@ -157,7 +156,8 @@ export function importPokedex({ speciesCsv, pokemonCsv, typesCsv, statsCsv }, { 
     const minBadges = threat > 87 ? 5 : threat > 74 ? 4 : 1;
     current.evolutions = [...path, { to: next, method: 'exp', expRequired: minBadges >= 4 ? 105 : 55, minBadges }];
   }
-  return { species: assignTypePassives(ensureOwnTypeMoves(result, moves)), nationalDex: index, added: missingIds.length };
+  // Las habilidades se asignan aparte con tools/buildAbilities.py (datos oficiales de PokeAPI).
+  return { species: ensureOwnTypeMoves(result, moves), nationalDex: index, added: missingIds.length };
 }
 
 function groupRows(rows, key) {

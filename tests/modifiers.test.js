@@ -73,38 +73,3 @@ test("Carga agrega 2 cartas de energía a la mano", () => {
   assert.deepEqual(state.deck.hand.map((card) => card.cardId), ["energyBasic", "energyBasic"]);
   assert.equal(new Set(state.deck.hand.map((card) => card.uid)).size, 2);
 });
-
-test("pasivas estáticas: Impulso baja costos y Técnico sube el poder de lo gratis", () => {
-  const blaziken = makeCombat({ party: ["blaziken"], enemies: [{ speciesId: "patrat" }] });
-  assert.equal(getMoveCost(blaziken, blaziken.teams.player[0], data.moves.flareBlitz), 1);
-  assert.equal(getMoveCost(blaziken, blaziken.teams.player[0], data.moves.armThrust), 1);
-
-  const charizard = makeCombat({ party: ["charizard"], enemies: [{ speciesId: "patrat" }] });
-  const [zard] = charizard.teams.player;
-  assert.equal(getPowerBonus(charizard, zard, data.moves.gust), 2);
-  assert.equal(getPowerBonus(charizard, zard, data.moves.flamethrower), 0);
-});
-
-test("pasivas de inicio de combate: escudo, escudo de equipo y moneda de la suerte", () => {
-  const blastoise = makeCombat({ party: ["blastoise"], enemies: [{ speciesId: "patrat" }] });
-  assert.equal(blastoise.teams.player[0].shield, 6);
-
-  const torterra = makeCombat({ party: ["torterra", "snivy"], enemies: [{ speciesId: "patrat" }] });
-  assert.deepEqual(torterra.teams.player.map((pokemon) => pokemon.shield), [3, 3]);
-
-  const empoleon = makeCombat({ party: ["empoleon"], enemies: [{ speciesId: "patrat" }] });
-  assert.equal(empoleon.luckyCoins, 1);
-  assert.equal(empoleon.deck.hand.length, 6); // el turno 1 sigue siendo la mano inicial
-});
-
-test("pasivas de turno: Reflejos y Aroma sanador", () => {
-  const state = makeCombat({ party: ["sceptile", "meganium"], enemies: [{ speciesId: "roggenrola" }] });
-  makeSturdy(state);
-  const [sceptile, meganium] = state.teams.player;
-  sceptile.cooldowns = [2, 2, 2, 2];
-  meganium.hp = meganium.maxHp - 10;
-  const { events } = endPlayerTurn(state);
-  // al inicio del turno 2: tick normal (-1) y Reflejos (-1)
-  assert.deepEqual(sceptile.cooldowns, [0, 0, 0, 0]);
-  assert.ok(events.some((event) => event.type === "healed" && event.targetId === "p2" && event.amount === 2));
-});

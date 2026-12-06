@@ -1,3 +1,4 @@
+import { fieldOf } from "./abilities.js";
 import { calculateMoveDamage } from "./damage.js";
 import { emit } from "./combatState.js";
 import { executeMove } from "./moveExecution.js";
@@ -39,7 +40,7 @@ export function chooseTarget(state, enemy, move) {
 
 // Intención visible: se planea al inicio de la ronda y el jugador la ve antes de actuar.
 export function planEnemyIntent(state, enemy) {
-  const usable = listUsableMoves(state, enemy);
+  const usable = enemy.loafing ? [] : listUsableMoves(state, enemy);
   if (usable.length === 0) {
     enemy.intent = null;
     return null;
@@ -47,23 +48,26 @@ export function planEnemyIntent(state, enemy) {
 
   const { moveId, moveIndex, move } = chooseMove(getProfile(state, enemy).movePolicy, usable, state.rng);
   const target = chooseTarget(state, enemy, move);
-  const damagePreview =
-    move.power > 0
-      ? calculateMoveDamage({
-          attacker: enemy,
-          defender: target,
-          move,
-          isCrit: false,
-          balance: state.data.balance,
-          typeChart: state.data.typeChart,
-          heldItems: state.data.heldItems,
-          targetCount: getMoveTargets(state, enemy, move, target).length
-        }).damage
-      : 0;
-
-  enemy.intent = { moveIndex, moveId, targetId: target.uid, damagePreview };
+  enemy.intent = { moveIndex, moveId, targetId: target.uid, damagePreview: previewDamage(state, enemy, move, target) };
   emit(state, { type: "intentPlanned", actorId: enemy.uid, ...enemy.intent });
   return enemy.intent;
+}
+
+function previewDamage(state, enemy, move, target) {
+  if (move.power <= 0) return 0;
+  return calculateMoveDamage({
+    attacker: enemy, defender: target, move, isCrit: false, balance: state.data.balance, typeChart: state.data.typeChart,
+    heldItems: state.data.heldItems, field: fieldOf(state), targetCount: getMoveTargets(state, enemy, move, target).length
+  }).damage;
+}
+
+// Recalcula el daño anunciado (las habilidades de inicio de combate pueden cambiar stats o el clima).
+export function refreshIntentPreviews(state) {
+  for (const enemy of state.teams.enemy) {
+    if (!enemy.intent) continue;
+    const target = state.teams.player.find((pokemon) => pokemon.uid === enemy.intent.targetId);
+    if (target) enemy.intent.damagePreview = previewDamage(state, enemy, state.data.moves[enemy.intent.moveId], target);
+  }
 }
 
 // Daño anunciado sobre cada aliado: suma las intenciones enemigas, expandiendo las de área y de fila.
@@ -81,7 +85,7 @@ export function getIncomingThreats(state) {
     for (const defender of targets) {
       const { damage } = calculateMoveDamage({
         attacker: enemy, defender, move, isCrit: false, balance: state.data.balance,
-        typeChart: state.data.typeChart, heldItems: state.data.heldItems, targetCount: targets.length
+        typeChart: state.data.typeChart, heldItems: state.data.heldItems, field: fieldOf(state), targetCount: targets.length
       });
       const entry = threats.get(defender.uid) ?? { damage: 0, hits: 0 };
       entry.damage += damage;
@@ -96,6 +100,11 @@ export function getIncomingThreats(state) {
 export function resolveEnemyIntent(state, enemy) {
   const intent = enemy.intent;
   enemy.intent = null;
+  if (enemy.loafing) {
+    enemy.loafing = false;
+    emit(state, { type: "enemySkipped", actorId: enemy.uid });
+    return;
+  }
   if (consumeFlinch(state, enemy) || consumeParalysis(state, enemy)) return;
   if (!intent) {
     emit(state, { type: "enemySkipped", actorId: enemy.uid });

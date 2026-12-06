@@ -1,7 +1,8 @@
+import { applyWeatherDamage, runAbilitiesForSide, tickWeather } from "./abilities.js";
+import "./abilityEffects.js";
 import { createDeck } from "./deck.js";
 import { checkCombatEnd, drawForPlayer, emit, getLiving, getTeam } from "./combatState.js";
-import { applyEffects } from "./effects.js";
-import { planEnemyIntent, resolveEnemyIntent } from "./enemyAi.js";
+import { planEnemyIntent, refreshIntentPreviews, resolveEnemyIntent } from "./enemyAi.js";
 import { runHeldForTeam } from "./heldTriggers.js";
 import { tickModifiers } from "./modifiers.js";
 import { createPokemon, isAlive, resetForCombat, tickCooldowns } from "./pokemon.js";
@@ -38,6 +39,7 @@ export function createCombat({ data, party, enemies, deckCardIds, seed = 1, kind
     phase: "setup",
     result: null,
     luckyCoins: 0,
+    weather: null,
     modifiers: [],
     modifierSeq: 0,
     teams: { player: party, enemy: enemyTeam },
@@ -46,8 +48,13 @@ export function createCombat({ data, party, enemies, deckCardIds, seed = 1, kind
   };
   emit(state, { type: "combatStarted", kind });
   startPlayerTurn(state);
-  runPassives(state, "combatStart");
   runHeldForTeam(state, "combatStart");
+  runHeldForTeam(state, "combatStart", "enemy");
+  // Habilidades después de los objetos: Nerviosismo puede anular una Baya Zidra recién preparada.
+  runAbilitiesForSide(state, "combatStart", "player");
+  runAbilitiesForSide(state, "combatStart", "enemy");
+  refreshIntentPreviews(state); // Intimidación y el clima cambian el daño ya anunciado.
+  checkCombatEnd(state);
   return state;
 }
 
@@ -80,23 +87,17 @@ function startPlayerTurn(state) {
   drawForPlayer(state, state.turn === 1 ? balance.hand.initialSize : balance.hand.drawPerTurn);
   if (state.turn > 1) {
     tickModifiers(state);
-    runPassives(state, "turnStart");
+    tickWeather(state);
+    runAbilitiesForSide(state, "turnStart", "player");
     runHeldForTeam(state, "turnStart");
+    runAbilitiesForSide(state, "turnStart", "enemy");
+    runHeldForTeam(state, "turnStart", "enemy");
+    if (checkCombatEnd(state)) return; // Mal Sueño puede terminar el combate al empezar el turno.
   }
 
   for (const enemy of getLiving(state, "enemy")) {
     tickCooldowns(enemy);
     planEnemyIntent(state, enemy);
-  }
-}
-
-// Pasivas "turnStart" (desde el turno 2, para que el turno 1 sea exactamente la mano inicial) y
-// "combatStart" (una vez, al empezar). Las "static" no se disparan: las lee modifiers.js.
-function runPassives(state, trigger) {
-  for (const pokemon of getLiving(state, "player")) {
-    if (pokemon.passive?.trigger !== trigger) continue;
-    emit(state, { type: "passiveTriggered", pokemonId: pokemon.uid, name: pokemon.passive.name });
-    applyEffects(state, pokemon.passive.effects, { side: "player", source: pokemon, target: pokemon });
   }
 }
 
@@ -119,6 +120,7 @@ export function endPlayerTurn(state) {
 
   if (!state.result) {
     tickStatusForSide(state, "enemy");
+    applyWeatherDamage(state);
     checkCombatEnd(state);
   }
   if (!state.result) startPlayerTurn(state);

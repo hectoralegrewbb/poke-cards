@@ -10,7 +10,7 @@ import { icon } from "./pixelIcons.js";
 import { sfx } from "./sfx.js";
 import { t } from "../../src/shared/i18n.js";
 
-const ui = { itemId: null, boxUid: null };
+const ui = { itemId: null, boxUid: null, abilityUid: null };
 
 function expInfo(ctx, pokemon) {
   const evolutions = ctx.data.species[pokemon.speciesId].evolutions ?? [];
@@ -23,6 +23,19 @@ function expInfo(ctx, pokemon) {
     return t("EXP {exp}/{required}", { exp: pokemon.exp, required: evolution.expRequired }) + (locked ? t(" · EVO {minBadges} MED.", { minBadges }) : "");
   }
   return t("EXP {exp} · {name}", { exp: pokemon.exp, name: ctx.data.items[evolution.itemId].name });
+}
+
+// Habilidad: tocar el nombre despliega la descripción (en el móvil no hay tooltip).
+function abilityTag(ctx, pokemon) {
+  const ability = pokemon.passive;
+  if (!ability) return null;
+  const open = ui.abilityUid === pokemon.uid;
+  return h("div", { class: "abilityTag", title: ability.description, onClick: (event) => {
+    event.stopPropagation();
+    ui.abilityUid = open ? null : pokemon.uid;
+    sfx.play("select");
+    ctx.rerender();
+  } }, icon("star", { scale: 1 }), h("b", {}, ` ${ability.name}`), open ? h("small", {}, ` ${ability.description}`) : null);
 }
 
 function memberRow(ctx, pokemon, inBox) {
@@ -57,6 +70,7 @@ function memberRow(ctx, pokemon, inBox) {
     h("div", { class: "memberInfo" },
       h("div", { class: "pname" }, pokemon.shiny ? "✦ " : "", pokemon.name, " ", levelTag(pokemonLevel(pokemon)), pokemon.status ? h("span", { class: `statusTag ${pokemon.status}`, title: statusInfo[pokemon.status].hint }, ` ${statusInfo[pokemon.status].short}`) : null),
       h("div", { class: "types" }, pokemon.types.map((type) => h("span", { class: "chip", style: `background:${typeColors[type]}` }, typeNames[type]))),
+      abilityTag(ctx, pokemon),
       alive ? h("div", { class: "hp" }, h("span", { class: "hpLabel" }, t("PS")), h("div", { class: "hpTrack" }, h("div", { class: `hpFill ${tone}`, style: `width:${percent}%` })), h("span", { class: "hpNum" }, `${pokemon.hp}/${pokemon.maxHp}`)) : h("div", { class: "fainted" }, t("DEBILITADO")),
       h("small", {}, expInfo(ctx, pokemon)),
       heldButton(ctx, pokemon)),

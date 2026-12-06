@@ -4,15 +4,15 @@ import { t } from "../shared/i18n.js";
 export const difficultyPresets = Object.freeze({
   explorer: Object.freeze({
     label: t("EXPLORADOR"), description: t("Aprendé, capturá y experimentá con menos castigo."),
-    enemyHp: 0.82, enemyStats: 0.9, goldBonus: 30, berryBonus: 2
+    enemyHp: 0.75, enemyStats: 0.86, goldBonus: 30, berryBonus: 2
   }),
   trainer: Object.freeze({
     label: t("ENTRENADOR"), description: t("La experiencia roguelike original, con riesgo real."),
-    enemyHp: 1, enemyStats: 1, goldBonus: 0, berryBonus: 0
+    enemyHp: 0.92, enemyStats: 0.95, goldBonus: 0, berryBonus: 0
   }),
   expert: Object.freeze({
     label: t("VETERANO"), description: t("Rivales más resistentes, menos recursos de inicio."),
-    enemyHp: 1.17, enemyStats: 1.1, goldBonus: -10, berryBonus: 0
+    enemyHp: 1.08, enemyStats: 1.05, goldBonus: -10, berryBonus: 0
   })
 });
 

@@ -1,6 +1,7 @@
 // Modificadores del jugador: temporales (Espacio raro, Danza espada...) y estáticos (pasivas "static").
 // kind "cost": suma al costo de energía de las técnicas. kind "power": suma poder a los ataques.
 // Filtros opcionales: minCost, maxCost (sobre el costo base) y category ("physical" | "special").
+import { getAbility } from "./abilities.js";
 import { emit } from "./combatState.js";
 
 export function addModifier(state, modifier) {
@@ -23,14 +24,16 @@ function matches(modifier, move) {
   if (modifier.minCost !== undefined && move.cost < modifier.minCost) return false;
   if (modifier.maxCost !== undefined && move.cost > modifier.maxCost) return false;
   if (modifier.category && move.category !== modifier.category) return false;
+  if (modifier.moveType && move.type !== modifier.moveType) return false;
   if (modifier.kind === "power" && move.power <= 0) return false;
   return true;
 }
 
+// Los temporales son del jugador (cartas/técnicas de equipo). Los estáticos de la habilidad aplican a ambos bandos,
+// aunque el costo solo importa al jugador: la IA no paga energía.
 function activeFor(state, actor, kind, move) {
-  if (actor.side !== "player") return [];
-  const temporary = state.modifiers.filter((modifier) => modifier.kind === kind);
-  const fixed = (actor.passive?.static ?? []).filter((modifier) => modifier.kind === kind);
+  const temporary = actor.side === "player" ? state.modifiers.filter((modifier) => modifier.kind === kind) : [];
+  const fixed = (getAbility(actor)?.static ?? []).filter((modifier) => modifier.kind === kind);
   return [...temporary, ...fixed].filter((modifier) => matches(modifier, move));
 }
 

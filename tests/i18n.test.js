@@ -50,10 +50,7 @@ test("i18n: los datos del juego (movimientos, cartas, objetos, habilidades, líd
   for (const card of Object.values(data.cards)) check(card.name);
   for (const item of Object.values(data.items)) { check(item.name); check(item.description); }
   for (const item of Object.values(data.heldItems)) { check(item.name); check(item.description); }
-  for (const species of Object.values(data.species)) {
-    const passive = species.passive ?? species.ability;
-    if (passive) { check(passive.name); check(passive.description); }
-  }
+  for (const ability of Object.values(data.abilities)) { check(ability.name); check(ability.description); }
   for (const region of Object.values(data.campaigns.regions)) {
     for (const gym of region.gyms) { check(gym.leader); check(gym.badge); }
     for (const member of region.eliteFour) check(member.leader);

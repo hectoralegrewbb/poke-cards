@@ -16,6 +16,7 @@ const fileNames = [
   "encounters",
   "items",
   "heldItems",
+  "abilities",
   "region",
   "campaigns",
   "story"

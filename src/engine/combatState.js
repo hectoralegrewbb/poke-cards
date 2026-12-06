@@ -1,3 +1,4 @@
+import { runAbilityTriggers } from "./abilities.js";
 import { drawCards } from "./deck.js";
 import { expMultiplier } from "./heldItems.js";
 import { isAlive } from "./pokemon.js";
@@ -44,6 +45,7 @@ export function checkCombatEnd(state) {
   state.phase = "ended";
   if (state.result === "victory") {
     const living = getLiving(state, "player");
+    for (const pokemon of living) runAbilityTriggers(state, "onVictory", pokemon);
     const amount = calculatePartyExpReward(getTeam(state, "enemy"), state.data, living.length);
     const recipients = living.filter((pokemon) => grantExp(pokemon, Math.round(amount * expMultiplier(state.data.heldItems, pokemon))) > 0);
     emit(state, { type: "expAwarded", amount, recipients: recipients.map((pokemon) => pokemon.uid) });
