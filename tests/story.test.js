@@ -80,15 +80,15 @@ test("Aslo habla en los duelos con el rival y las pistas empiezan en la medalla 
   assert.equal(consumeStoryLine(run).id, "asloHintA");
 });
 
-test("todo el texto de la historia está en voseo (sin tuteo), igual que la interfaz", () => {
-  const tuteo = /\b(tienes|puedes|quieres|eres|elige|escoge|necesitas|crees|sientes|tú|recuerdas|quédate|déjame|revisa|has ganado|has llegado)\b/i;
+test("todo el texto de la historia está en tuteo (sin voseo)", () => {
+  const voseo = /\b(tenés|podés|elegí|sos|quedate|buscá|revisá|mirá|vení|querés|sentís|decime|dejá|fijate|ubicá|acomodá|prepará|curá|capturalo|derrotalo|ganá)\b/i;
   const texts = [
     ...data.story.lines.flatMap((line) => line.variants),
     ...data.story.final.intro.flatMap((step) => step.variants),
     ...Object.values(data.story.final.endings).flatMap((ending) => ending.lines),
     data.story.starter.text
   ];
-  for (const text of texts) assert.doesNotMatch(text, tuteo, text);
+  for (const text of texts) assert.doesNotMatch(text, voseo, text);
 });
 
 test("la escena final elige una variante por paso", () => {

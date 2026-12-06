@@ -130,7 +130,7 @@
  "starter": {
   "expression": "smile",
   "title": "PROFESORA AMELIE",
-  "text": "Soy Amelie, investigadora de Panhea. Aquí viven Pokémon de cinco regiones distintas. Elegí a tu primer compañero… los demás los irás encontrando por el camino."
+  "text": "Soy Amelie, investigadora de Panhea. Aquí viven Pokémon de cinco regiones distintas. Elige a tu primer compañero… los demás los irás encontrando por el camino."
  },
  "lines": [
   {
@@ -151,7 +151,7 @@
    },
    "variants": [
     "Otra vez aquí… Me alegra verte. Todo sigue igual que la última vez. Como siempre.",
-    "Volviste. Bien. Elegí tu ruta; yo te acompaño de nuevo.",
+    "Volviste. Bien. Elige tu ruta; yo te acompaño de nuevo.",
     "Empecemos otra vez. Esta vez… esta vez va a salir bien. Te lo prometo."
    ]
   },
@@ -173,9 +173,9 @@
     }
    },
    "variants": [
-    "¡Hola! Bienvenido a Panhea. Me llamo Amelie. Aquí se mezclan Pokémon de Kanto, Johto, Hoenn, Sinnoh y Teselia… es un poco caótico, pero me encanta. Elegí por dónde querés empezar; te acompaño.",
-    "Llegaste. Soy Amelie, investigo cómo conviven tantas regiones en un solo lugar. No te preocupes, no es tan raro como suena. Escogé tu primera ruta.",
-    "Hola. Panhea es… especial. Las regiones se cruzan y los Pokémon se adaptan de formas que aún me sorprenden. Elegí tu camino y yo te guío."
+    "¡Hola! Bienvenido a Panhea. Me llamo Amelie. Aquí se mezclan Pokémon de Kanto, Johto, Hoenn, Sinnoh y Teselia… es un poco caótico, pero me encanta. Elige por dónde quieres empezar; te acompaño.",
+    "Llegaste. Soy Amelie, investigo cómo conviven tantas regiones en un solo lugar. No te preocupes, no es tan raro como suena. Escoge tu primera ruta.",
+    "Hola. Panhea es… especial. Las regiones se cruzan y los Pokémon se adaptan de formas que aún me sorprenden. Elige tu camino y yo te guío."
    ]
   },
   {
@@ -280,7 +280,7 @@
     }
    },
    "variants": [
-    "Los líderes repetimos el mismo discurso. Alguien nos lo escribió, ¿no creés?",
+    "Los líderes repetimos el mismo discurso. Alguien nos lo escribió, ¿no crees?",
     "Entrego medallas desde hace… no sé cuánto. Y cada vez que llegas, siento que ya sabía que ibas a venir."
    ],
    "oncePer": "node",
@@ -305,7 +305,7 @@
    "variants": [
     "Es curioso… tengo la sensación de haber entregado esta medalla muchas veces antes.",
     "Mi gimnasio siempre queda impecable después de cada batalla. Como si nada hubiera pasado.",
-    "Sos uno de tantos retadores… y no recuerdo a ninguno. Raro, ¿no?"
+    "Eres uno de tantos retadores… y no recuerdo a ninguno. Raro, ¿no?"
    ],
    "oncePer": "node",
    "name": "{leader}"
@@ -327,7 +327,7 @@
     }
    },
    "variants": [
-    "Ganaste la {badge}. Te la merecés. Buen combate."
+    "Has ganado la {badge}. Te la mereces. Buen combate."
    ],
    "oncePer": "node",
    "name": "{leader}"
@@ -397,7 +397,7 @@
     ]
    },
    "variants": [
-    "Oficial Jenny. Patrullo las rutas de Panhea para que viajar sea seguro. Si ves algo raro… avisame."
+    "Oficial Jenny. Patrullo las rutas de Panhea para que viajar sea seguro. Si ves algo raro… avísame."
    ],
    "name": "OFICIAL JENNY"
   },
@@ -413,7 +413,7 @@
     ]
    },
    "variants": [
-    "Hola… soy Lina. Cuido el campamento y la tienda. Si te frío las manos al darte algo, perdona, siempre las tengo así. ¿Necesitás algo?"
+    "Hola… soy Lina. Cuido el campamento y la tienda. Si te frío las manos al darte algo, perdona, siempre las tengo así. ¿Necesitas algo?"
    ],
    "name": "LINA"
   },
@@ -512,7 +512,7 @@
     ]
    },
    "variants": [
-    "Somos el Team Rocket. Esta ruta es nuestra: entregá tus Pokémon o preparate para pelear."
+    "Somos el Team Rocket. Esta ruta es nuestra: entrega tus Pokémon o prepárate para pelear."
    ],
    "name": "TEAM ROCKET"
   },
@@ -554,7 +554,7 @@
     ]
    },
    "variants": [
-    "Somos el Team Galaxia. Buscamos crear un mundo nuevo y perfecto, y vos no cabés en él."
+    "Somos el Team Galaxia. Buscamos crear un mundo nuevo y perfecto, y tú no cabes en él."
    ],
    "name": "TEAM GALAXIA"
   },
@@ -616,9 +616,9 @@
     }
    },
    "variants": [
-    "Elegí un Pokémon, cargale energía y después una técnica. Las técnicas LIBRE no gastan cartas.",
+    "Elige un Pokémon, cárgale energía y después una técnica. Las técnicas LIBRE no gastan cartas.",
     "Primero energía, luego el movimiento. Si usas una técnica libre, no pierdes cartas de la mano.",
-    "Recordá: seleccioná un Pokémon, asigná energía y usá la técnica. Las LIBRE son gratuitas."
+    "Recuerda: selecciona un Pokémon, asigna energía y usa la técnica. Las LIBRE son gratuitas."
    ]
   },
   {
@@ -677,7 +677,7 @@
     }
    },
    "variants": [
-    "¡Podés capturarlo! Un equipo variado cubre más tipos. Si ya tenés 6, va a la caja.",
+    "¡Puedes capturarlo! Un equipo variado cubre más tipos. Si ya tienes 6, va a la caja.",
     "Esta es tu oportunidad de capturar. Más tipos en el equipo = más opciones. La caja guarda el resto.",
     "Captúralo si te sirve. La variedad de tipos ayuda. El equipo activo admite 6."
    ]
@@ -865,9 +865,9 @@
     }
    },
    "variants": [
-    "El gimnasio te espera. Revisá tu mazo (40 a 45 cartas), tus PS y tus ítems antes de entrar.",
+    "El gimnasio te espera. Revisa tu mazo (40 a 45 cartas), tus PS y tus ítems antes de entrar.",
     "Antes del gimnasio: mazo entre 40 y 45 cartas, PS altos e ítems listos.",
-    "Preparé el mazo, curá al equipo y llevá ítems. El líder no va a esperar."
+    "Prepara el mazo, cura al equipo y lleva ítems. El líder no va a esperar."
    ]
   },
   {
@@ -888,7 +888,7 @@
    "variants": [
     "Tu equipo está muy golpeado. Busca un Centro Pokémon o un campamento antes de seguir.",
     "Los PS están bajos. Un Centro o un campamento te van a evitar problemas.",
-    "Mejor curá antes de avanzar. Centro o campamento, elegí el más cercano."
+    "Mejor cura antes de avanzar. Centro o campamento, elige el más cercano."
    ]
   },
   {
@@ -908,8 +908,8 @@
    },
    "variants": [
     "Un Pokémon se debilitó. El Centro lo revive, y la carta Revivir lo trae de vuelta en combate.",
-    "Tenés un Pokémon debilitado. Revivilo en un Centro Pokémon, o usá Revivir si estás en batalla.",
-    "Ese Pokémon cayó. Revivilo en un Centro o con la carta correspondiente."
+    "Tienes un Pokémon debilitado. Revívelo en un Centro Pokémon, o usa Revivir si estás en batalla.",
+    "Ese Pokémon cayó. Revívelo en un Centro o con la carta correspondiente."
    ]
   },
   {
@@ -948,9 +948,9 @@
     "turnMin": 3
    },
    "variants": [
-    "Qué lindo verte pelear… No te distraigas con otras cosas, ¿sí? Quedate conmigo.",
+    "Qué lindo verte pelear… No te distraigas con otras cosas, ¿sí? Quédate conmigo.",
     "Me gusta cómo combates. No mires hacia otro lado. Aquí estás bien.",
-    "Seguí así. No necesitás buscar nada fuera de Panhea."
+    "Sigue así. No necesitas buscar nada fuera de Panhea."
    ]
   },
   {
@@ -968,8 +968,8 @@
     }
    },
    "variants": [
-    "Cuando termines la Liga no tenés adónde volver, ¿verdad? Panhea es tu hogar. Siempre lo fue.",
-    "La Liga termina, pero Panhea no. Aquí podés quedarte para siempre.",
+    "Cuando termines la Liga no tienes a dónde volver, ¿verdad? Panhea es tu hogar. Siempre lo fue.",
+    "La Liga termina, pero Panhea no. Aquí puedes quedarte para siempre.",
     "¿Para qué buscar otra salida? Este mundo fue hecho para ti."
    ]
   },
@@ -1007,9 +1007,9 @@
     }
    },
    "variants": [
-    "Uf… el mundo da vueltas. Es solo un mareo, ya pasa. Reiniciar tantas veces cansa… digo, ¡nada! Seguí, seguí.",
+    "Uf… el mundo da vueltas. Es solo un mareo, ya pasa. Reiniciar tantas veces cansa… digo, ¡nada! Sigue, sigue.",
     "Perdona, me mareé un segundo. Panhea es grande y a veces me pesa. No es nada, de verdad.",
-    "Mmh… todo gira un poco. Descansá vos también aquí; yo me siento un momento."
+    "Mmh… todo gira un poco. Descansa tú también aquí; yo me siento un momento."
    ]
   },
   {
@@ -1045,9 +1045,9 @@
     }
    },
    "variants": [
-    "Estás tan cerca de la cima… ¿Ya no te gusta estar aquí conmigo? Podés quedarte todo el tiempo que quieras.",
-    "Falta poco para el final. Pero no tenés que irte. Panhea siempre estará aquí.",
-    "La cima está cerca. Si querés, podés detenerte y quedarte."
+    "Estás tan cerca de la cima… ¿Ya no te gusta estar aquí conmigo? Puedes quedarte todo el tiempo que quieras.",
+    "Falta poco para el final. Pero no tienes que irte. Panhea siempre estará aquí.",
+    "La cima está cerca. Si quieres, puedes detenerte y quedarte."
    ]
   },
   {
@@ -1087,7 +1087,7 @@
    "variants": [
     "El campeón es tu último paso. Después hablaremos. Con calma. Los dos.",
     "Gana al campeón y luego conversamos. Sin prisa.",
-    "Después del campeón, vos y yo vamos a aclarar todo."
+    "Después del campeón, tú y yo vamos a aclarar todo."
    ]
   },
   {
@@ -1428,7 +1428,7 @@
    },
    "variants": [
     "Todos los Centros están conectados… como si alguien los hubiera diseñado todos al mismo tiempo.",
-    "Siempre hay un Centro cerca. Es casi demasiado conveniente, ¿no creés?"
+    "Siempre hay un Centro cerca. Es casi demasiado conveniente, ¿no crees?"
    ],
    "name": "ENFERMERA JOY",
    "requires": "joyIntro"
@@ -1445,7 +1445,7 @@
    },
    "variants": [
     "¡Listo! Tu equipo está completamente recuperado.",
-    "Todos curados y revividos. Podés continuar con tranquilidad.",
+    "Todos curados y revividos. Puedes continuar con tranquilidad.",
     "Centro Pokémon de Panhea a tu servicio. Equipo al 100 %."
    ],
    "oncePer": "stage",
@@ -1528,7 +1528,7 @@
     "centerAhead": true
    },
    "variants": [
-    "Si buscás un Centro Pokémon, hay uno más adelante en esta ruta."
+    "Si buscas un Centro Pokémon, hay uno más adelante en esta ruta."
    ],
    "oncePer": "stage",
    "chance": 0.85,
@@ -1608,7 +1608,7 @@
     }
    },
    "variants": [
-    "Me gusta mirar a los viajeros. Cada uno trae su propio ritmo y su forma de cuidar a sus Pokémon. Vos los tratás con cariño; eso se nota."
+    "Me gusta mirar a los viajeros. Cada uno trae su propio ritmo y su forma de cuidar a sus Pokémon. Tú los tratas con cariño; eso se nota."
    ],
    "name": "LINA",
    "requires": "linaIntro"
@@ -1714,7 +1714,7 @@
     }
    },
    "variants": [
-    "A veces me despierto sin saber cuánto tiempo pasó. Un día, tres… un año. ¿Vos sentís el tiempo igual aquí?"
+    "A veces me despierto sin saber cuánto tiempo pasó. Un día, tres… un año. ¿Tú sientes el tiempo igual aquí?"
    ],
    "name": "LINA",
    "requires": "linaIntro"
@@ -1735,7 +1735,7 @@
     }
    },
    "variants": [
-    "Ella escribió las reglas. Nosotros solo las seguimos. Si querés irte, ella no va a dejar que sea fácil.",
+    "Ella escribió las reglas. Nosotros solo las seguimos. Si quieres irte, ella no va a dejar que sea fácil.",
     "Panhea no termina nunca porque ella no quiere que termine. Yo solo repito lo que me toca decir.",
     "Trabajo con Amelie desde el principio. Ella dice que este mundo es estable… pero a veces las cosas se “reinician” solas."
    ],
@@ -1758,7 +1758,7 @@
     }
    },
    "variants": [
-    "Si algún día tenés que elegir… elegí lo que de verdad quieras, no lo que otros esperen de vos. Es lo único que sé decirte."
+    "Si algún día tienes que elegir… elige lo que de verdad quieras, no lo que otros esperen de ti. Es lo único que sé decirte."
    ],
    "name": "LINA",
    "requires": "linaIntro"
@@ -1819,7 +1819,7 @@
     }
    },
    "variants": [
-    "Amelie nos escribió para que todo funcionara. Incluido a mí. ¿Vos también sentís que no podés salir?"
+    "Amelie nos escribió para que todo funcionara. Incluido a mí. ¿Tú también sientes que no puedes salir?"
    ],
    "name": "LINA",
    "requires": "linaIntro"
@@ -1840,7 +1840,7 @@
    },
    "variants": [
     "Esto ya pasó antes, ¿verdad? No quise decírtelo. Ella me pidió que no lo hiciera.",
-    "Cada vez que volvés, un poco de frío se me queda adentro. Cuidate, por favor.",
+    "Cada vez que vuelves, un poco de frío se me queda adentro. Cuídate, por favor.",
     "No me hagas caso. Hoy estoy un poco… apagada."
    ],
    "oncePer": "stage",
@@ -1859,9 +1859,9 @@
     ]
    },
    "variants": [
-    "Revisá el mazo antes de un gimnasio. 40 a 45 cartas es lo ideal.",
-    "Si tenés Pokémon debilitados, el Centro es más seguro que arriesgarte en el mapa.",
-    "Las bayas y los Revivir se agotan rápido. Comprá de más cuando puedas."
+    "Revisa el mazo antes de un gimnasio. 40 a 45 cartas es lo ideal.",
+    "Si tienes Pokémon debilitados, el Centro es más seguro que arriesgarte en el mapa.",
+    "Las bayas y los Revivir se agotan rápido. Compra de más cuando puedas."
    ],
    "oncePer": "stage",
    "name": "LINA",
@@ -1873,7 +1873,7 @@
    {
     "expression": "happy",
     "variants": [
-     "¡Lo lograste! Sos el nuevo campeón de Panhea. Estoy… tan orgullosa de vos.",
+     "¡Lo lograste! Eres el nuevo campeón de Panhea. Estoy… tan orgullosa de ti.",
      "Campeón de Panhea. Sabía que llegarías. De verdad lo sabía.",
      "Lo conseguiste. Panhea reconoce tu victoria… y yo también."
     ]
@@ -1882,40 +1882,40 @@
     "expression": "smile",
     "variants": [
      "Mientras subías repasé cada combate. El primero, ¿te acuerdas? Casi no podías con un Rattata… mírate ahora.",
-     "Cada medalla, cada derrota, cada ruta… las tengo anotadas todas. Llegaste muy lejos.",
+     "Cada medalla, cada derrota, cada ruta… las tengo anotadas todas. Has llegado muy lejos.",
      "Te vi crecer ruta tras ruta. Si supieras cuánto me importa cada paso que diste."
     ]
    },
    {
     "expression": "worried",
     "variants": [
-     "Ahora tenés todo lo que querías. Entonces… ¿por qué querrías irte?",
+     "Ahora tienes todo lo que querías. Entonces… ¿por qué querrías irte?",
      "Todo está aquí. ¿Para qué buscar otra cosa?",
-     "Ya sos campeón. No hace falta más. Quedate."
+     "Ya eres campeón. No hace falta más. Quédate."
     ]
    },
    {
     "expression": "glitch",
     "variants": [
-     "Este mundo lo creé yo, con lo que recuerdo de tu viaje. Cada ruta, cada medalla, cada rival. Aquí nada termina… y vos tampoco.",
-     "Panhea es tu camino, guardado. Lo construí con mi poder para que no se perdiera nada. Para que no te perdieras vos.",
+     "Este mundo lo creé yo, con lo que recuerdo de tu viaje. Cada ruta, cada medalla, cada rival. Aquí nada termina… y tú tampoco.",
+     "Panhea es tu camino, guardado. Lo construí con mi poder para que no se perdiera nada. Para que no te perdieras tú.",
      "Todo esto existe porque no pude dejarte ir. Lo escribí yo: las regiones, los líderes, cada paso. Aquí nadie desaparece."
     ]
    },
    {
     "expression": "dark",
     "variants": [
-     "La salida existe. Está detrás de mí. Pero si cruzás, todo esto se apaga. No puedo permitirlo… Si querés irte, vas a tener que vencerme.",
-     "Podés intentar salir, pero el mundo se detiene si lo haces. Tendrás que enfrentarme.",
+     "La salida existe. Está detrás de mí. Pero si cruzas, todo esto se apaga. No puedo permitirlo… Si quieres irte, vas a tener que vencerme.",
+     "Puedes intentar salir, pero el mundo se detiene si lo haces. Tendrás que enfrentarme.",
      "La puerta está ahí. Cruzarla significa apagar Panhea. No lo voy a permitir sin pelear."
     ]
    },
    {
     "expression": "gentle",
     "variants": [
-     "No quiero ganar así. Te curaré. Descansa un momento… y luego demostrame que de verdad podés irte.",
-     "Espera. Dejame curarte. No quiero que esto termine así.",
-     "Tomate un respiro. Después… si todavía querés irte, pelea conmigo."
+     "No quiero ganar así. Te curaré. Descansa un momento… y luego demuéstrame que de verdad puedes irte.",
+     "Espera. Déjame curarte. No quiero que esto termine así.",
+     "Tómate un respiro. Después… si todavía quieres irte, pelea conmigo."
     ]
    }
   ],
@@ -1928,7 +1928,7 @@
     "title": "FINAL: ESCAPASTE",
     "lines": [
      "Los guardianes de Amelie caen. Las puertas de Panhea se abren.",
-     "Atraviesas el umbral sin mirar atrás. Detrás de vos algo se quiebra… y alguien llora."
+     "Atraviesas el umbral sin mirar atrás. Detrás de ti algo se quiebra… y alguien llora."
     ]
    },
    "stay": {
@@ -1942,7 +1942,7 @@
     "title": "FINAL VERDADERO: EL ÚLTIMO VIAJE",
     "lines": [
      "Gardevoir cae de rodillas. Su forma de Amelie se deshace como nieve.",
-     "«Gracias por caminar conmigo una vez más. Ya podés descansar.»"
+     "«Gracias por caminar conmigo una vez más. Ya puedes descansar.»"
     ]
    }
   }
@@ -2008,7 +2008,7 @@
    {
     "portrait": "sprite:gardevoir",
     "name": "GARDEVOIR",
-    "text": "¿Recordás cuando empezamos? Yo era una Ralts que apenas sabía usar Confusión. Vos me enseñaste a no tener miedo de lo que sentía."
+    "text": "¿Recuerdas cuando empezamos? Yo era una Ralts que apenas sabía usar Confusión. Tú me enseñaste a no tener miedo de lo que sentía."
    },
    {
     "portrait": "amelie:cry",
@@ -2018,7 +2018,7 @@
    {
     "portrait": "sprite:gardevoir",
     "name": "GARDEVOIR",
-    "text": "Si Panhea desaparece, vos también… y yo me quedo sola otra vez. Por favor… no me dejes."
+    "text": "Si Panhea desaparece, tú también… y yo me quedo sola otra vez. Por favor… no me dejes."
    },
    {
     "portrait": "sprite:froslass",
@@ -2033,7 +2033,7 @@
    {
     "portrait": "sprite:froslass",
     "name": "LINA",
-    "text": "Te daré lo que me queda de frío: curaré a tu equipo y lo cubriré de escarcha. Hacé que ella descanse… y descansá vos también."
+    "text": "Te daré lo que me queda de frío: curaré a tu equipo y lo cubriré de escarcha. Haz que ella descanse… y descansa tú también."
    }
   ],
   "button": "ENFRENTAR A GARDEVOIR",

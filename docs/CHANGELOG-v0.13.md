@@ -52,3 +52,8 @@
 - Módulos nuevos: `web/ui/moveFx.js` (DOM, tiras con `steps()`), `web/ui/moveFxData.js` (mapa puro, testeado), `web/ui/moveFxSheets.js` (medidas, generado).
 - `tools/buildMoveFx.py` regenera `assets/fx/` desde los packs originales: recorta frames vacíos, toma 1 de cada 2 frames, reduce a 96–160 px y cuantiza a 128 colores. Los ~94 MB del pack quedaron en ~0,7 MB (`tests/moveFx.test.js` fija un tope de 1 MB).
 - **Créditos / licencias (`assets/fx`):** proyectiles de *Pixelart Spells* (pack de OpenGameArt) y efectos de *vfx_free_pack*. Ninguno de los dos zips trae archivo de licencia, así que conviene confirmar los términos en la página de origen antes de publicar fuera del grupo de amigos. No se usaron los assets de Pokémon Showdown (derivados de Nintendo, cliente AGPLv3).
+
+# v0.13.4 — Historia vuelve al tuteo
+
+- Los diálogos de la historia (`data/story.json` + `i18n/en.story.json`) vuelven al tuteo neutro; el voseo quedaba antinatural en el relato. La interfaz y los consejos de carga siguen en voseo.
+- `tests/story.test.js` vuelve a exigir tuteo en la historia.
