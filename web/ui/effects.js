@@ -66,8 +66,8 @@ function launchProjectiles(root, fx) {
     // Impacto + burst en el blanco
     setTimeout(() => {
       if (sprites) sprites.playHit(field, x + dx, y + dy);
-      const impact = sprites ? h("span") : h("span", { class: `fxImpact ${kind}`, style: `left:${x + dx}px;top:${y + dy}px`, "aria-hidden": "true" });
-      field.append(impact);
+      const impact = sprites ? null : h("span", { class: `fxImpact ${kind}`, style: `left:${x + dx}px;top:${y + dy}px`, "aria-hidden": "true" });
+      if (impact) field.append(impact);
       // Pequeño burst de partículas en el punto de impacto
       for (let j = 0; j < 8; j++) {
         const a = (Math.PI * 2 * j) / 8 + Math.random() * 0.4;
@@ -79,7 +79,7 @@ function launchProjectiles(root, fx) {
         field.append(p);
         setTimeout(() => p.remove(), 700);
       }
-      setTimeout(() => impact.remove(), 520);
+      if (impact) setTimeout(() => impact.remove(), 520);
     }, 440);
   }
 }

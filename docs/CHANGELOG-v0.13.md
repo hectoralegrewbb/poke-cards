@@ -57,3 +57,7 @@
 
 - Los diálogos de la historia (`data/story.json` + `i18n/en.story.json`) vuelven al tuteo neutro; el voseo quedaba antinatural en el relato. La interfaz y los consejos de carga siguen en voseo.
 - `tests/story.test.js` vuelve a exigir tuteo en la historia.
+
+# v0.13.5 — Fix: pantalla desplazada al atacar
+
+- Con las animaciones nuevas, cada impacto agregaba un `<span>` vacío al `.field` (que es una grilla): durante ~0,5 s ocupaba una celda y desplazaba a los Pokémon. Ahora con sprites no se agrega ese elemento. Verificado en 412×915: las posiciones de las fichas no cambian durante el ataque.
