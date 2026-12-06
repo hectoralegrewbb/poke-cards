@@ -25,6 +25,7 @@ let staged = {};
 const logLines = [];
 const hpMemory = new Map();
 const hpTextMemory = new Map();
+const dyingUids = new Set(); // KO ya resuelto en el estado pero todavía no mostrado: la ficha se ve viva hasta que llega el golpe
 let loggedCount = 0;
 // En pantallas chicas la guía arranca plegada: el espacio vertical es lo más escaso.
 let helpExpanded = !(typeof matchMedia === "function" && matchMedia("(max-width: 800px)").matches);
@@ -148,7 +149,12 @@ function pushEvents(ctx, state, events) {
     if (event.type === "statusDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", bar: true, delay: time });
     if (event.type === "flinched") ctx.fx.push({ uid: event.targetId, cls: "staggered", text: t("¡RETROCESO!"), floatCls: "statusFx", delay: time });
     if (event.type === "paralyzed") ctx.fx.push({ uid: event.targetId, cls: "afflicted-paralysis", text: t("¡PARALIZADO!"), floatCls: "statusFx", burst: "electric", delay: time });
-    if (event.type === "fainted") ctx.fx.push({ uid: event.pokemonId, cls: "faint", sound: "faint", delay: time - fxTiming.beat + fxTiming.shot + 150 });
+    if (event.type === "fainted") {
+      const faintDelay = time - fxTiming.beat + fxTiming.shot + 150;
+      dyingUids.add(event.pokemonId);
+      setTimeout(() => dyingUids.delete(event.pokemonId), faintDelay + 50);
+      ctx.fx.push({ uid: event.pokemonId, cls: "faint", sound: "faint", undying: true, delay: faintDelay });
+    }
     if (event.type === "healed") ctx.fx.push({ uid: event.targetId, cls: "healed", text: `+${event.amount}`, floatCls: "heal", burst: "heal", sound: "heal", bar: true, delay: time });
     if (event.type === "shieldGained") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `+${event.amount}`, floatCls: "shieldFx", burst: "shield", sound: "shield", delay: time });
     if (event.type === "cardsDrawn") event.cardUids.forEach((uid, index) => ctx.fx.push({ cardUid: uid, cls: "dealt", delay: 120 * index + time }));
@@ -289,7 +295,7 @@ function isOutOfReach(state, pokemon) {
 function pokemonTile(ctx, state, pokemon, validSet, threats) {
   const alive = isAlive(pokemon);
   const isPlayer = pokemon.side === "player";
-  const classes = ["tile", pokemon.side, alive ? "" : "dead", validSet.has(pokemon.uid) ? "valid" : "", pokemon.uid === sel.actorUid ? "actor" : "", pokemon.uid === sel.targetUid ? "targeted" : "", alive && isPlayer && pokemon.actionsLeft <= 0 ? "acted" : "", alive && isOutOfReach(state, pokemon) ? "outOfReach" : "", alive && isPlayer && threats.has(pokemon.uid) ? "threatened" : ""];
+  const classes = ["tile", pokemon.side, alive ? "" : "dead", !alive && dyingUids.has(pokemon.uid) ? "dying" : "", validSet.has(pokemon.uid) ? "valid" : "", pokemon.uid === sel.actorUid ? "actor" : "", pokemon.uid === sel.targetUid ? "targeted" : "", alive && isPlayer && pokemon.actionsLeft <= 0 ? "acted" : "", alive && isOutOfReach(state, pokemon) ? "outOfReach" : "", alive && isPlayer && threats.has(pokemon.uid) ? "threatened" : ""];
   const loaded = stagedOf(pokemon.uid);
   const canCharge = alive && isPlayer && pokemon.actionsLeft > 0;
   const reviveTarget = !alive && isPlayer && validSet.has(pokemon.uid); // carta Revivir armada

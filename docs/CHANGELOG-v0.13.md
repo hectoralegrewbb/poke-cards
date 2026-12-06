@@ -71,3 +71,8 @@
 # v0.13.7 — Primero la animación, después la vida
 
 - La barra de PS y el número (`8/16`) se mantienen en el valor anterior hasta que llega el impacto de cada golpe; recién ahí bajan. Aplica a daño de técnicas, veneno/quemadura, clima y curaciones. Cada Pokémon baja en el momento de su propio golpe (turno enemigo con varios ataques incluido). Los fx llevan `bar: true` (`combatView.js`) y `animateBars(root, effects)` los programa.
+
+# v0.13.8 — El KO también espera al golpe
+
+- Una ficha que queda debilitada seguía apareciendo gris (`.dead`) apenas se resolvía la acción, antes de que llegara el ataque. Ahora conserva su aspecto normal (`.dying`) hasta el impacto y recién entonces se hunde y se pone gris. Verificado en combate real: la ficha se ve viva durante el vuelo y el impacto, y la vida llega a 0 después.
+- Nota: el panel de equipo del mapa no se muestra durante el combate, así que no necesita este retraso; la vida visible en combate está en las fichas.

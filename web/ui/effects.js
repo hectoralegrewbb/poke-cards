@@ -126,6 +126,7 @@ export function playEffects(root, effects) {
         }
       }
       if (!element) return;
+      if (fx.undying) element.classList.remove("dying");
       if (fx.toUid) aimLunge(root, element, fx.toUid);
       if (fx.cls) {
         element.classList.remove(fx.cls);
