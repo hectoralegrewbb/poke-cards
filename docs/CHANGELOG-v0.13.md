@@ -44,3 +44,11 @@
 - Set en `web/ui/iconSets.js`; helpers `abilityIcon`, `typeIcon`, `moveCategoryIcon` en `pixelIcons.js`. Test nuevo `abilityIcons.test.js`.
 - **Voseo unificado:** la historia estaba en tuteo y la interfaz en voseo; ahora todo está en voseo (58 líneas de diálogo, un tip de carga). Las claves de `i18n/en.story.json` se renombraron en consecuencia; `story.test.js` ahora exige voseo.
 - "EVO 1 MED." pasó a "evoluciona con 1 medalla".
+
+# v0.13.3 — Animaciones de ataque
+
+- Los ataques con daño ahora usan **sprites animados**: un proyectil que viaja del atacante al blanco y una animación de impacto sobre el blanco, según el tipo de la técnica (17 tipos mapeados en `web/ui/moveFxData.js`). Las técnicas de contacto (Lucha) van directo al impacto. Con poder ≥ 80 se suma un impacto grande extra y el proyectil crece 30 %.
+- Con `prefers-reduced-motion` o si falta una tira, se usan los efectos CSS de antes.
+- Módulos nuevos: `web/ui/moveFx.js` (DOM, tiras con `steps()`), `web/ui/moveFxData.js` (mapa puro, testeado), `web/ui/moveFxSheets.js` (medidas, generado).
+- `tools/buildMoveFx.py` regenera `assets/fx/` desde los packs originales: recorta frames vacíos, toma 1 de cada 2 frames, reduce a 96–160 px y cuantiza a 128 colores. Los ~94 MB del pack quedaron en ~0,7 MB (`tests/moveFx.test.js` fija un tope de 1 MB).
+- **Créditos / licencias (`assets/fx`):** proyectiles de *Pixelart Spells* (pack de OpenGameArt) y efectos de *vfx_free_pack*. Ninguno de los dos zips trae archivo de licencia, así que conviene confirmar los términos en la página de origen antes de publicar fuera del grupo de amigos. No se usaron los assets de Pokémon Showdown (derivados de Nintendo, cliente AGPLv3).

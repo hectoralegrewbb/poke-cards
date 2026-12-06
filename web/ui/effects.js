@@ -2,6 +2,7 @@
 // Mejorados: partículas más ricas, proyectiles con estela, impactos más impactantes.
 import { h } from "./dom.js";
 import { sfx } from "./sfx.js";
+import { moveSprites } from "./moveFx.js";
 
 const particleColors = {
   hit: ["#f4f4f4", "#ffcd75", "#ef7d57", "#ffaa66"],
@@ -54,15 +55,18 @@ function launchProjectiles(root, fx) {
     const dy = finish.top + finish.height / 2 - bounds.top - y;
     const angle = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
     const kind = `fx-${fx.attackType || "normal"}`;
+    const sprites = moveSprites(fx.attackType, fx.power ?? 0);
+    const body = sprites ? sprites.shotElement : h("i", { class: `fxBody ${kind}`, style: `--fxAngle:${angle}deg` });
+    if (sprites?.shotElement) sprites.shotElement.style.transform = `rotate(${angle}deg)`;
     const projectile = h("span", { class: "fxShot", style: `left:${x}px;top:${y}px;--travelX:${dx}px;--travelY:${dy}px`, "aria-hidden": "true" },
-      h("i", { class: `fxBody ${kind}`, style: `--fxAngle:${angle}deg` }),
-      h("i", { class: "fxTrail" })
+      ...(sprites ? (body ? [body] : []) : [body, h("i", { class: "fxTrail" })])
     );
     field.append(projectile);
     setTimeout(() => projectile.remove(), 560);
     // Impacto + burst en el blanco
     setTimeout(() => {
-      const impact = h("span", { class: `fxImpact ${kind}`, style: `left:${x + dx}px;top:${y + dy}px`, "aria-hidden": "true" });
+      if (sprites) sprites.playHit(field, x + dx, y + dy);
+      const impact = sprites ? h("span") : h("span", { class: `fxImpact ${kind}`, style: `left:${x + dx}px;top:${y + dy}px`, "aria-hidden": "true" });
       field.append(impact);
       // Pequeño burst de partículas en el punto de impacto
       for (let j = 0; j < 8; j++) {

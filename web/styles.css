@@ -928,3 +928,9 @@ button, .option, .member, .card, .stockItem, .starterCard { touch-action: manipu
 
 .moveBadges { display: inline-flex; gap: 2px; align-items: center; margin-right: 4px; vertical-align: middle; }
 .abilityTag .pixIcon { margin-right: 2px; }
+
+/* v0.13.3: sprites animados de ataque (tiras en assets/fx; ver web/ui/moveFx.js) */
+.fxSprite { position: absolute; display: block; pointer-events: none; image-rendering: pixelated; background-repeat: no-repeat; background-position: 0 0; animation: fxStrip var(--dur) steps(var(--n)) var(--loop) forwards; }
+.fxShotSprite { filter: drop-shadow(0 0 4px rgba(255,255,255,.6)); }
+.fxHitSprite { z-index: 28; mix-blend-mode: screen; }
+@keyframes fxStrip { to { background-position: calc(var(--fw) * var(--n) * -1) 0; } }

@@ -128,7 +128,7 @@ function pushEvents(ctx, state, events) {
     if (event.type === "moveUsed" && actor) {
       time += 520;
       const used = state.data.moves[event.moveId];
-      if (used.power > 0) ctx.fx.push({ projectile: true, fromUid: event.actorId, toUids: event.targetIds ?? [event.targetId], attackType: used.type, sound: `type:${used.type}`, delay: time - 520 });
+      if (used.power > 0) ctx.fx.push({ projectile: true, fromUid: event.actorId, toUids: event.targetIds ?? [event.targetId], attackType: used.type, power: used.power, sound: `type:${used.type}`, delay: time - 520 });
       ctx.fx.push({ uid: actor.uid, cls: actor.side === "player" ? "lungePlayer" : "lungeEnemy", delay: time - 520 });
     }
     if (event.type === "damage") {
