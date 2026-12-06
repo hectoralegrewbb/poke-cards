@@ -1,0 +1,93 @@
+/* =====================================================================
+   v0.13.1 · Pasada móvil (≤ 800 px). Se carga al final: pisa a styles.css
+   y theme-modern.css. Objetivos: nada más ancho que la pantalla, textos
+   legibles (≥ 13 px reales) y objetivos táctiles de ≥ 40 px.
+   Todo va con prefijo html[data-theme] para ganarle en especificidad al bloque
+   móvil de theme-modern.css (que achicaba a 6-8 px). Nota: con el tema moderno la fuente --px tiene size-adjust 158 %,
+   así que 9 px en CSS se ven como ~14 px.
+   ===================================================================== */
+@media (max-width: 800px) {
+  html:root, html body { overflow-x: hidden; }
+  /* La columna única de la grilla medía lo que la mano scrolleable (min-content) → 533 px. */
+  html[data-theme] .layout, html[data-theme] .layout.single { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme] .layout > * { min-width: 0; }
+
+  /* ---- campanita / opciones: se van con el scroll (fijos tapaban tarjetas y contadores) ---- */
+  html[data-theme] .sound { position: absolute; }
+  html[data-theme] .sectionTop { padding-right: 104px; flex-wrap: wrap; row-gap: 6px; }
+  html[data-theme] .modeTag { white-space: normal; }
+  html[data-theme] .coachHeader { padding-right: 104px; }
+
+  /* ---- chips y etiquetas: el texto pixel de 6-7 px era ilegible ---- */
+  html[data-theme] .chip { font-size: 9px; padding: 3px 8px 2px; }
+  html[data-theme] .lvTag { font-size: 9px; line-height: 1.6; padding: 0 6px; }
+  html[data-theme] .pname { font-size: 10px; }
+  html[data-theme] .hpLabel { font-size: 9px; }
+  html[data-theme] .hp .hpNum { font-size: 15px; }
+
+  /* ---- mapa: tarjetas de destino compactas (icono a la derecha, sin hueco) ---- */
+  html[data-theme] .option { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 12px 14px; min-height: 0; }
+  html[data-theme] .option > * { grid-column: 1; }
+  html[data-theme] .option .optionIcon { grid-column: 2; grid-row: 1 / span 3; align-self: center; float: none; margin: 0; }
+  html[data-theme] .option strong { font-size: 13px; }
+  html[data-theme] .optionRisk { font-size: 9px; padding: 3px 8px; }
+  html[data-theme] .optionText { font-size: 18px; line-height: 1.15; }
+  html[data-theme] .optionLevel { font-size: 16px; }
+  html[data-theme] .optionReward { font-size: 10px; padding-top: 2px; }
+  html[data-theme] .mapMission { margin: 6px 0 8px; }
+  html[data-theme] .mapMission p { font-size: 17px; }
+
+  /* ---- equipo / caja ---- */
+  html[data-theme] .stats { flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; }
+  html[data-theme] .member { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 6px 10px; padding: 8px 10px; }
+  html[data-theme] .member .memberInfo { gap: 4px; }
+  html[data-theme] .member .pname { font-size: 11px; align-items: center; flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
+  html[data-theme] .member .pname .lvTag { margin-left: auto; }
+  html[data-theme] .member .memberInfo small { font-size: 17px; }
+  html[data-theme] .member > .btn.mini { align-self: end; min-height: 36px; padding: 4px 14px; font-size: 10px; }
+  html[data-theme] .heldBtn { min-height: 34px; padding: 4px 12px !important; font-size: 10px; box-shadow: 0 2px 0 var(--c0) !important; }
+  html[data-theme] .abilityTag { font-size: 19px; }
+  html[data-theme] .abilityTag small { font-size: 17px; line-height: 1.15; margin-top: 2px; }
+  html[data-theme] .items { display: flex; flex-wrap: wrap; gap: 8px; }
+  html[data-theme] .items .btn { min-height: 40px; }
+
+  /* ---- combate: la fila se reparte el ancho (antes desbordaba con 4+ Pokémon) ---- */
+  html[data-theme] .field, html[data-theme] .side { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  html[data-theme] .row { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+  html[data-theme] .row > .tile { flex: 1 1 0; min-width: 0; width: auto; max-width: 124px; }
+  html[data-theme] .tile > * { min-width: 0; max-width: 100%; }
+  html[data-theme] .tile .plate { padding: 2px 4px 3px; overflow: hidden; }
+  html[data-theme] .tile .hp { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html[data-theme] .row:has(> .tile:nth-child(4)) .hpNum { display: none; }
+  html[data-theme] .tile .pname { font-size: 8px; flex-wrap: wrap; row-gap: 1px; }
+  html[data-theme] .tile .pname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  html[data-theme] .tile .pname .lvTag { font-size: 7px; padding: 0 3px; }
+
+  /* ---- técnicas: 6 hijos y la grilla tenía 5 columnas → se cortaban costo y CD ---- */
+  html[data-theme] .move { grid-template-columns: minmax(0, 1fr) auto auto auto auto; min-height: 42px; gap: 6px; padding: 2px 6px; font-size: 17px; border-radius: 10px; }
+  html[data-theme] .move .cursor { display: none; }
+  html[data-theme] .move .mname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html[data-theme] .move .chip, html[data-theme] .move .typeChip { font-size: 8px; padding: 2px 6px; }
+  html[data-theme] .move .mstat { font-size: 14px; }
+  html[data-theme] .move .mcd { font-size: 13px; color: var(--c13); }
+  html[data-theme] .move .pips small { font-size: 12px; }
+  html[data-theme] .passiveLine { font-size: 16px; line-height: 1.15; flex-wrap: wrap; }
+  html[data-theme] .lines { font-size: 16px; }
+  html[data-theme] .prompt { font-size: 15px; line-height: 1.2; }
+  html[data-theme] .intent { font-size: 12px; }
+
+  /* ---- mano: cartas más grandes (la mano ya scrollea en horizontal) ---- */
+  html[data-theme] .card { width: 74px; height: 98px; }
+  html[data-theme] .cardTop { font-size: 8px; padding: 3px 2px; }
+  html[data-theme] .cardArt .pixIcon { transform: scale(.8); }
+  html[data-theme] .cardText { font-size: 12px; min-height: 22px; }
+  html[data-theme] .hand { min-height: 106px; }
+  html[data-theme] .handRow .pile, html[data-theme] .handRow .pile small { font-size: 10px; }
+  html[data-theme] .handSide .btn { min-height: 38px; padding: 4px 12px; font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  html[data-theme] .sectionTop { padding-right: 96px; }
+  html[data-theme] .move .mcd { display: none; }
+  html[data-theme] .tile .pname { font-size: 7px; }
+}

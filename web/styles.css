@@ -234,8 +234,8 @@ body[data-drag="energy"] .zones { display: flex; }
 .stagedTag:hover { border-color: var(--c2); }
 .moveGhost { padding: 6px 12px; font: 11px var(--px); color: var(--c0); border: 4px solid var(--c0); transform-origin: center; white-space: nowrap; position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; box-shadow: 8px 10px 0 rgba(0, 0, 0, .35); }
 .movesWrap { display: grid; gap: 6px; }
-.passiveLine { display: flex; align-items: center; gap: 6px; font-size: 17px; color: var(--c15); border-top: 3px solid var(--c13); padding-top: 4px; line-height: 1; }
-.passiveLine b { color: var(--c8); }
+.passiveLine { display: flex; align-items: center; gap: 6px; font-size: 17px; color: var(--c13); border-top: 3px solid var(--c13); padding-top: 4px; line-height: 1; }
+.passiveLine b { color: var(--c4); }
 .passiveLine.rival b { color: var(--c2); }
 .abilityTag { font-size: 16px; line-height: 1.1; color: var(--c13); cursor: pointer; margin: 2px 0; }
 .abilityTag b { color: var(--c4); font-weight: normal; }

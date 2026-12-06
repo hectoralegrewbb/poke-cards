@@ -2,7 +2,7 @@ import { chooseNode, estimateNodeLevel, partyLevel } from "../../src/run/index.j
 import { levelTag } from "./levelTag.js";
 import { difficultyPresets } from "../../src/run/difficulty.js";
 import { h } from "./dom.js";
-import { nodeLabels } from "./labels.js";
+import { nodeLabels, typeNames } from "./labels.js";
 import { icon } from "./pixelIcons.js";
 import { sfx } from "./sfx.js";
 import { t } from "../../src/shared/i18n.js";
@@ -48,7 +48,9 @@ function enemyLevelLine(run, node, reference) {
 export function renderMap(ctx) {
   const { run, data } = ctx;
   const inGyms = run.stageIndex < run.campaign.stages.length;
-  const title = inGyms ? run.campaign.stages[run.stageIndex].name :
+  const stage = run.campaign.stages[run.stageIndex];
+  // El nombre guardado trae el tipo en inglés: se arma con el tipo traducido.
+  const title = inGyms ? `${run.stageIndex + 1}. ${stage.leader} · ${typeNames[stage.specialty] ?? stage.specialty}` :
     t("LIGA {league} · {stage}", { league: run.campaign.name.toUpperCase(), stage: run.step > 0 ?
       (run.step <= run.campaign.league.eliteFour.length ? (run.campaign.league.eliteFour[run.step - 1].leader ?? t("ALTO MANDO")) : (run.campaign.league.champion.leader ?? t("CAMPEÓN"))) : t("PREPARACIÓN") });
   const mode = difficultyPresets[run.difficulty ?? "trainer"].label;
@@ -90,7 +92,7 @@ export function renderMap(ctx) {
         h("span", { class: "optionRisk" }, meta.risk),
         h("span", { class: "optionIcon" }, nodeIcon(node.type)),
         h("strong", {}, customTitle.toUpperCase()),
-        h("span", { class: "optionText" }, node.type === "gym" ? t("{count} rivales · {specialty} · {text}", { count: stage.gym.enemies.length, specialty: (stage.specialty ?? t("MIXTO")).toUpperCase(), text: label.text.split(". ").slice(1).join(". ") }) : label.text),
+        h("span", { class: "optionText" }, node.type === "gym" ? t("{count} rivales · {specialty} · {text}", { count: stage.gym.enemies.length, specialty: (typeNames[stage.specialty] ?? stage.specialty ?? t("MIXTO")).toUpperCase(), text: label.text.split(". ").slice(1).join(". ") }) : label.text),
         enemyLevelLine(run, node, reference),
         h("span", { class: "optionReward" }, `◆ ${meta.reward}`));
     })),

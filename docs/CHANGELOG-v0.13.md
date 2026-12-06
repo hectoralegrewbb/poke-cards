@@ -28,3 +28,12 @@
 
 ## Técnico
 - Nuevos: `src/engine/abilities.js`, `abilityEffects.js`, `conditions.js`, `tools/buildAbilities.py`, `tests/abilities.test.js` (17 tests). Total 216 tests.
+
+## v0.13.1 — pasada móvil
+- Nueva hoja `web/mobile.css` (se carga al final, todo con prefijo `html[data-theme]` para ganarle al bloque móvil del tema moderno).
+- **Combate:** con 4+ Pokémon la página medía 545 px en un celular de 412 → el navegador achicaba todo y los rivales quedaban fuera de vista. Ahora la grilla usa `minmax(0, 1fr)` y las fichas se reparten el ancho de la fila.
+- **Técnicas:** la grilla móvil tenía menos columnas que hijos y cortaba costo y CD; filas de 42 px táctiles, nombre legible y elipsis si no entra.
+- **Textos:** chips de tipo, nivel, PS y cartas subidos de 6–8 px a 8–11 px (≈13–17 px reales). Texto de la habilidad en combate ya no queda blanco sobre blanco.
+- **Mapa:** tarjetas de destino compactas (icono a la derecha, sin hueco vacío). El título del gimnasio mostraba el tipo en inglés (ROCK, FLYING): ahora se traduce.
+- **Equipo:** filas más claras, nombre y nivel más grandes, botones FRENTE/FONDO y OBJETO de tamaño razonable.
+- Campanita y opciones se desplazan con la página en móvil (fijas tapaban tarjetas y contadores).

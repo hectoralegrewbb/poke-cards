@@ -1,4 +1,4 @@
-> **v0.13 · Habilidades:** las 164 habilidades oficiales de Gen I–V (una por especie; los variocolores traen la oculta), también en los rivales; clima (lluvia, sol, arena, granizo); dificultad general ~10% más baja y correcciones varias. Ver [`docs/CHANGELOG-v0.13.md`](docs/CHANGELOG-v0.13.md).
+> **v0.13.1:** pasada de UI móvil (textos legibles, combate sin desborde, técnicas completas). **v0.13 · Habilidades:** las 164 habilidades oficiales de Gen I–V (una por especie; los variocolores traen la oculta), también en los rivales; clima (lluvia, sol, arena, granizo); dificultad general ~10% más baja y correcciones varias. Ver [`docs/CHANGELOG-v0.13.md`](docs/CHANGELOG-v0.13.md).
 >
 > **v0.12.2:** 24 retratos pixel art de Amelie; los sprites de cartas se retiran (vuelven al diseño con iconos). Ver [`docs/CHANGELOG-v0.12.md`](docs/CHANGELOG-v0.12.md).
 >
