@@ -2,7 +2,7 @@
 import { learnableMoves, moveChangeCost, teachMove } from "../../src/run/index.js";
 import { h } from "./dom.js";
 import { describeEffects, errorText, typeColors, typeNames } from "./labels.js";
-import { icon } from "./pixelIcons.js";
+import { icon, typeIcon, moveCategoryIcon } from "./pixelIcons.js";
 import { sfx } from "./sfx.js";
 import { t } from "../../src/shared/i18n.js";
 
@@ -49,7 +49,7 @@ export function tutorBlock(ctx) {
     h("div", { class: "tutorSlots" }, pokemon.moves.map((moveId, index) => {
       const move = data.moves[moveId];
       return h("button", { class: `tutorSlot ${tutor.slot === index ? "selected" : ""}`, onClick: () => { sfx.play("select"); tutor.slot = index; ctx.rerender(); } },
-        h("span", { class: "mname" }, move.name, " ", typeChip(move.type)), h("small", {}, moveSummary(move)));
+        h("span", { class: "mname" }, moveCategoryIcon(move.category, { scale: 2 }), typeIcon(move.type, { scale: 2 }), " ", move.name, " ", typeChip(move.type)), h("small", {}, moveSummary(move)));
     })),
     h("h3", {}, t("PUEDE APRENDER")),
     h("div", { class: "tutorFilter" },
@@ -60,7 +60,7 @@ export function tutorBlock(ctx) {
       const cost = moveChangeCost(data, moveId);
       const affordable = (run.starPieces ?? 0) >= cost;
       return h("button", { class: `tutorOption ${affordable ? "" : "poor"}`, title: moveSummary(move), onClick: () => learn(moveId) },
-        h("span", { class: "mname" }, move.name, " ", typeChip(move.type)), h("small", {}, moveSummary(move)),
+        h("span", { class: "mname" }, moveCategoryIcon(move.category, { scale: 2 }), typeIcon(move.type, { scale: 2 }), " ", move.name, " ", typeChip(move.type)), h("small", {}, moveSummary(move)),
         h("span", { class: "price" }, icon("star", { scale: 2 }), ` ${cost}`));
     })));
 }

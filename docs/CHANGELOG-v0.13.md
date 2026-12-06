@@ -37,3 +37,10 @@
 - **Mapa:** tarjetas de destino compactas (icono a la derecha, sin hueco vacío). El título del gimnasio mostraba el tipo en inglés (ROCK, FLYING): ahora se traduce.
 - **Equipo:** filas más claras, nombre y nivel más grandes, botones FRENTE/FONDO y OBJETO de tamaño razonable.
 - Campanita y opciones se desplazan con la página en móvil (fijas tapaban tarjetas y contadores).
+
+## v0.13.2 — íconos y textos
+- **Íconos de habilidad por categoría** (14): clima, inmunidad, cura de estados, curación, esquiva, suerte, ritmo/cooldown, cartas, stats, púas/contacto, estados, defensa, poder y trucos. La categoría se deduce de los datos (`src/engine/abilityCategory.js`), así que las 164 quedan cubiertas y una habilidad nueva recibe ícono sola. Se ven en el panel de equipo, la elección de inicial, la captura y la línea de habilidad del combate.
+- **Técnicas:** glifo pixel de cada uno de los 17 tipos y de la categoría (físico / especial / apoyo). En móvil reemplazan al chip de texto (ocupan menos y se leen mejor); en escritorio van junto al chip. También en el tutor de técnicas.
+- Set en `web/ui/iconSets.js`; helpers `abilityIcon`, `typeIcon`, `moveCategoryIcon` en `pixelIcons.js`. Test nuevo `abilityIcons.test.js`.
+- **Voseo unificado:** la historia estaba en tuteo y la interfaz en voseo; ahora todo está en voseo (58 líneas de diálogo, un tip de carga). Las claves de `i18n/en.story.json` se renombraron en consecuencia; `story.test.js` ahora exige voseo.
+- "EVO 1 MED." pasó a "evoluciona con 1 medalla".

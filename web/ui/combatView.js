@@ -8,7 +8,7 @@ import { averageLevel, calculateMoveDamage, endPlayerTurn, fieldOf, getIncomingT
 import { levelTag } from "./levelTag.js";
 import { attachDrag } from "./dragDrop.js";
 import { h } from "./dom.js";
-import { icon } from "./pixelIcons.js";
+import { icon, abilityIcon, typeIcon, moveCategoryIcon } from "./pixelIcons.js";
 import { attachCardHold, cardImage, hasSprite, showCardName } from "./cardSprite.js";
 import { cardEffectIcons, describeCard, describeEffects, errorText, formatEvent, statusInfo, typeColors, typeNames } from "./labels.js";
 import { sfx } from "./sfx.js";
@@ -215,7 +215,7 @@ function rivalAbilityLine(state) {
   const target = sel.targetUid ? findPokemon(state, sel.targetUid) : null;
   const ability = target && target.side === "enemy" ? target.passiveOverride ?? target.passive : null;
   if (!ability) return null;
-  return h("div", { class: "passiveLine rival", title: ability.description }, icon("star", { scale: 2 }),
+  return h("div", { class: "passiveLine rival", title: ability.description }, abilityIcon(ability, { scale: 2 }),
     h("b", {}, `${target.name} · ${ability.name}`), ` ${ability.description}`);
 }
 
@@ -225,6 +225,10 @@ function abilityTitle(pokemon) {
 }
 function typeChip(type) {
   return h("span", { class: "chip", style: `background:${typeColors[type]}` }, typeNames[type]);
+}
+// Técnicas: glifo de tipo + ícono de categoría (físico / especial / apoyo).
+function moveBadges(move) {
+  return h("span", { class: "moveBadges" }, moveCategoryIcon(move.category, { scale: 2 }), typeIcon(move.type, { scale: 2 }));
 }
 
 function hpBar(pokemon) {
@@ -410,7 +414,7 @@ function movesMenu(ctx, state) {
       h("span", { class: "cursor" }, isSelected ? "▶" : ""),
       h("span", { class: "mname" }, move.name, move.targetMode ? h("small", { class: "areaLabel" }, move.targetMode === "allEnemies" ? t(" · ÁREA") : t(" · FILA")) : null,
         move.range === "melee" ? h("small", { class: "areaLabel meleeLabel", title: t("Cuerpo a cuerpo: solo llega a la fila frontal rival mientras quede alguien en ella") }, t(" · CC")) : null),
-      h("span", { class: "chipSlot" }, typeChip(move.type)),
+      h("span", { class: "chipSlot" }, moveBadges(move), typeChip(move.type)),
       h("span", { class: `mstat ${bonus ? "buffed" : ""}` }, move.category === "status" ? t("APOYO") : t("POD {bonus}", { bonus: move.power + bonus })),
       h("span", { class: `pips ${cost < move.cost ? "cut" : cost > move.cost ? "up" : ""}`, title: cost !== move.cost ? t("Costo base {cost}", { cost: move.cost }) : null },
         cost === 0 ? h("small", {}, t("LIBRE")) : Array.from({ length: cost }, (_, i) => h("i", { class: i < load.energy ? "on" : "" }))),
@@ -440,7 +444,7 @@ function movesMenu(ctx, state) {
       }
     });
     return row;
-  })), passive ? h("div", { class: "passiveLine", title: passive.description }, icon("star", { scale: 2 }), h("b", {}, passive.name), ` ${passive.description}`) : null,
+  })), passive ? h("div", { class: "passiveLine", title: passive.description }, abilityIcon(passive, { scale: 2 }), h("b", {}, passive.name), ` ${passive.description}`) : null,
   rivalAbilityLine(state));
 }
 

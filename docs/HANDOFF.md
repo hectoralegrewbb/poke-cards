@@ -18,7 +18,7 @@ Fan game roguelike táctico de cartas con combate por turnos, en navegador (JS v
 ## 3. Preferencias del usuario (aplicar siempre)
 - Español rioplatense, directo y técnico, sin explicaciones básicas. Cuestionar sus propuestas si hay fundamento; preguntar si falta contexto; no asumir tema en chats nuevos.
 - Código: dar **bloques completos** al modificar; nombres en **lowerCamelCase**; modular, SOLID, sin sobre‑ingeniería. Leer archivos antes de editar, solución completa, probar una vez.
-- Diálogo de historia en **tuteo neutro**; el resto de la UI está en **voseo** (ofrecido pasar todo a tuteo: sin respuesta).
+- Desde v0.13.2 **todo el texto (historia incluida) está en voseo**; antes la historia estaba en tuteo neutro. El test de `story.test.js` lo exige. Los textos en inglés se indexan por el texto español: al editar una línea hay que renombrar su clave en `i18n/en.story.json`.
 - Es diseñador gráfico con posgrado UI/UX y programador de automatización industrial (TIA Portal, Node‑RED); hace gamedev como hobby.
 
 ## 4. Arquitectura

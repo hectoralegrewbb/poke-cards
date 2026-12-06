@@ -20,7 +20,6 @@ al equipo ||| to the team
 · +{boostPower} POD ||| · +{boostPower} PWR
 · CC ||| · MELEE
 · ELEGÍ OBJETIVO ||| · CHOOSE A TARGET
-· EVO {minBadges} MED. ||| · EVO {minBadges} BDG.
 · FALTAN {energy} ENERGÍA ||| · {energy} MORE ENERGY NEEDED
 · FILA ||| · ROW
 · LIBRE: no gasta las cartas cargadas ||| · FREE: doesn't spend the loaded cards

@@ -2,7 +2,7 @@ import { decideCapture, pickCard } from "../../src/run/index.js";
 import { h } from "./dom.js";
 import { cardEffectIcons, describeCard, errorText } from "./labels.js";
 import { itemImage } from "./itemIcons.js";
-import { icon } from "./pixelIcons.js";
+import { icon, abilityIcon } from "./pixelIcons.js";
 import { cardImage, hasSprite } from "./cardSprite.js";
 import { sfx } from "./sfx.js";
 import { t } from "../../src/shared/i18n.js";
@@ -59,6 +59,7 @@ export function renderReward(ctx) {
 // Habilidad del Pokémon que se ofrece (los variocolores traen la oculta).
 function captureAbility(data, pending) {
   const species = data.species[pending.capture];
-  const ability = data.abilities?.[(pending.captureShiny && species.altAbility) || species.ability];
-  return ability ? h("div", { class: "abilityTag" }, h("b", {}, `✦ ${ability.name}`), h("small", {}, ability.description)) : null;
+  const abilityId = (pending.captureShiny && species.altAbility) || species.ability;
+  const ability = data.abilities?.[abilityId];
+  return ability ? h("div", { class: "abilityTag" }, abilityIcon({ id: abilityId, ...ability }, { scale: 2 }), h("b", {}, ` ${ability.name}`), h("small", {}, ability.description)) : null;
 }

@@ -67,6 +67,10 @@
   html[data-theme] .move { grid-template-columns: minmax(0, 1fr) auto auto auto auto; min-height: 42px; gap: 6px; padding: 2px 6px; font-size: 17px; border-radius: 10px; }
   html[data-theme] .move .cursor { display: none; }
   html[data-theme] .move .mname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* En móvil el tipo y la categoría van como íconos (ocupan menos que el chip con texto). */
+  html[data-theme] .move .chipSlot > .chip { display: none; }
+  html[data-theme] .moveBadges { gap: 3px; margin: 0; }
+  html[data-theme] .moveBadges .pixIcon { width: 20px; height: 20px; }
   html[data-theme] .move .chip, html[data-theme] .move .typeChip { font-size: 8px; padding: 2px 6px; }
   html[data-theme] .move .mstat { font-size: 14px; }
   html[data-theme] .move .mcd { font-size: 13px; color: var(--c13); }

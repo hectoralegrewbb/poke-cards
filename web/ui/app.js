@@ -2,7 +2,7 @@
 import { consumeStoryLine, createRun, markStoryRead, readingTimeMs, difficultyPresets, gameModes, finishCombat, restoreRun, serializeRun } from "../../src/run/index.js";
 import { renderCombat } from "./combatView.js";
 import { animateBars, playEffects } from "./effects.js";
-import { icon } from "./pixelIcons.js";
+import { icon, abilityIcon } from "./pixelIcons.js";
 import { sfx } from "./sfx.js";
 import { h } from "./dom.js";
 import { typeColors, typeNames } from "./labels.js";
@@ -109,7 +109,7 @@ function starterScreen() {
       h("div", { class: "pname" }, species.name),
       h("div", { class: "types" }, species.types.map(chip)),
       h("div", { class: "starterStats" }, t("PS {hp} · ATQ {atk} · ESP {spa}", { hp: species.stats.hp, atk: species.stats.atk, spa: species.stats.spa })),
-      ctx.data.abilities[species.ability] ? h("div", { class: "abilityTag", title: ctx.data.abilities[species.ability].description }, h("b", {}, `✦ ${ctx.data.abilities[species.ability].name}`), h("small", {}, ctx.data.abilities[species.ability].description)) : null,
+      ctx.data.abilities[species.ability] ? h("div", { class: "abilityTag", title: ctx.data.abilities[species.ability].description }, abilityIcon({ id: species.ability, ...ctx.data.abilities[species.ability] }, { scale: 2 }), h("b", {}, ` ${ctx.data.abilities[species.ability].name}`), h("small", {}, ctx.data.abilities[species.ability].description)) : null,
       h("ul", { class: "starterMoves" }, species.moves.map((id) => h("li", {}, h("i", { style: `background:${typeColors[ctx.data.moves[id].type]}` }), ctx.data.moves[id].name))));
   };
   return h("section", { class: "window starter" },

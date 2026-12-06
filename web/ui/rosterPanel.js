@@ -6,7 +6,7 @@ import { deckStatus, setRow, swapPartyBox, useItem } from "../../src/run/index.j
 import { h } from "./dom.js";
 import { errorText, statusInfo, typeColors, typeNames } from "./labels.js";
 import { itemImage } from "./itemIcons.js";
-import { icon } from "./pixelIcons.js";
+import { icon, abilityIcon } from "./pixelIcons.js";
 import { sfx } from "./sfx.js";
 import { t } from "../../src/shared/i18n.js";
 
@@ -20,7 +20,7 @@ function expInfo(ctx, pokemon) {
   if (evolution.method === "exp") {
     const minBadges = evolution.minBadges ?? 0;
     const locked = ctx.run.badges.length < minBadges;
-    return t("EXP {exp}/{required}", { exp: pokemon.exp, required: evolution.expRequired }) + (locked ? t(" · EVO {minBadges} MED.", { minBadges }) : "");
+    return t("EXP {exp}/{required}", { exp: pokemon.exp, required: evolution.expRequired }) + (locked ? ` · ${minBadges === 1 ? t("evoluciona con 1 medalla") : t("evoluciona con {minBadges} medallas", { minBadges })}` : "");
   }
   return t("EXP {exp} · {name}", { exp: pokemon.exp, name: ctx.data.items[evolution.itemId].name });
 }
@@ -35,7 +35,7 @@ function abilityTag(ctx, pokemon) {
     ui.abilityUid = open ? null : pokemon.uid;
     sfx.play("select");
     ctx.rerender();
-  } }, icon("star", { scale: 1 }), h("b", {}, ` ${ability.name}`), open ? h("small", {}, ` ${ability.description}`) : null);
+  } }, abilityIcon(ability, { scale: 2 }), h("b", {}, ` ${ability.name}`), open ? h("small", {}, ` ${ability.description}`) : null);
 }
 
 function memberRow(ctx, pokemon, inBox) {

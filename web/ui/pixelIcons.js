@@ -1,4 +1,6 @@
 import { flatSvg, hasFlatArt } from "./flatArt.js";
+import { extraIcons } from "./iconSets.js";
+import { abilityCategory } from "../../src/engine/abilityCategory.js";
 // Íconos de pixel art dibujados como grillas de texto -> SVG con rects (sin suavizado).
 // Convenciones: "o" contorno, "#" color principal, "a" tono secundario, "w" brillo, "." vacío.
 const outline = "#1a1c2c";
@@ -193,7 +195,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 // Devuelve un <svg> escalado en múltiplos de "scale" px por pixel del ícono.
 export function icon(name, { color, scale = 3 } = {}) {
   if (hasFlatArt(name)) return flatSvg(name, Math.round(6 * scale), `pixIcon ${name}`);
-  const spec = icons[name] ?? icons.star;
+  const spec = extraIcons[name] ?? icons[name] ?? icons.star;
   const rows = spec.rows;
   const width = Math.max(...rows.map((row) => row.length));
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -218,4 +220,10 @@ export function icon(name, { color, scale = 3 } = {}) {
   return svg;
 }
 
-export const iconNames = Object.keys(icons);
+export const iconNames = [...Object.keys(icons), ...Object.keys(extraIcons)];
+
+const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
+// Ícono de una habilidad ya resuelta ({id, ...datos}) según su categoría.
+export const abilityIcon = (ability, options) => icon(`ability${capitalize(abilityCategory(ability.id, ability))}`, options);
+export const typeIcon = (type, options) => icon(`type_${type}`, options);
+export const moveCategoryIcon = (category, options) => icon(`category${capitalize(category)}`, options);

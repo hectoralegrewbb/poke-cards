@@ -9,9 +9,9 @@ const tips = [
   t("El Centro Pokémon aparece una vez por ruta y cura a todo el equipo."),
   t("La Baya Zidra te salva de un golpe letal."),
   t("Capturá aliados en las zonas salvajes: un equipo variado cubre más tipos."),
-  t("Puedes cargar energía y luego usar una técnica en el mismo turno."),
+  t("Podés cargar energía y luego usar una técnica en el mismo turno."),
   t("Los objetos equipables pueden cambiar por completo un combate."),
-  t("Revisa tu mazo antes de un gimnasio: 40-45 cartas suele ser ideal.")
+  t("Revisá tu mazo antes de un gimnasio: 40-45 cartas suele ser ideal.")
 ];
 
 // ready: promesa de la carga real. Devuelve una promesa que se resuelve con su valor cuando la barra llega al 100 %.

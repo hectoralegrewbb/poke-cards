@@ -278,9 +278,9 @@ x{mult} ¡EFICAZ! ||| x{mult} EFFECTIVE!
 ● EN VIVO ||| ● LIVE
 ＋ OBJETO ||| ＋ ITEM
 IDIOMA ||| LANGUAGE
-Puedes cargar energía y luego usar una técnica en el mismo turno. ||| You can load energy and then use a move in the same turn.
+Podés cargar energía y luego usar una técnica en el mismo turno. ||| You can load energy and then use a move in the same turn.
 Los objetos equipables pueden cambiar por completo un combate. ||| Held items can completely change a battle.
-Revisa tu mazo antes de un gimnasio: 40-45 cartas suele ser ideal. ||| Check your deck before a gym: 40-45 cards is usually ideal.
+Revisá tu mazo antes de un gimnasio: 40-45 cartas suele ser ideal. ||| Check your deck before a gym: 40-45 cards is usually ideal.
 (anulado por una habilidad) ||| (cancelled by an ability)
 AT.ESP ||| SP.ATK
 ATQ ||| ATK
@@ -318,3 +318,5 @@ TORMENTA DE ARENA ||| SANDSTORM
 ¡{target} esquivó el ataque! ||| {target} dodged the attack!
 ¡{target} no recibe daño gracias a {ability}! ||| {target} takes no damage thanks to {ability}!
 ¡{target} quedó atrapado: sus técnicas fuertes se bloquean! ||| {target} is trapped: its strong moves are locked!
+evoluciona con 1 medalla ||| evolves with 1 badge
+evoluciona con {minBadges} medallas ||| evolves with {minBadges} badges
