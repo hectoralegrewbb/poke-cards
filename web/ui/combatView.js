@@ -24,6 +24,7 @@ const sel = { ref: null, actorUid: null, moveIndex: null, targetUid: null, cardU
 let staged = {};
 const logLines = [];
 const hpMemory = new Map();
+const hpTextMemory = new Map();
 let loggedCount = 0;
 // En pantallas chicas la guía arranca plegada: el espacio vertical es lo más escaso.
 let helpExpanded = !(typeof matchMedia === "function" && matchMedia("(max-width: 800px)").matches);
@@ -33,6 +34,7 @@ function resetSelection(state) {
   staged = {};
   logLines.length = 0;
   hpMemory.clear();
+  hpTextMemory.clear();
   loggedCount = 0;
   // Inicio guiado: se selecciona un aliado, nunca se ejecuta una acción automáticamente.
   const ready = state.teams.player.find((pokemon) => isAlive(pokemon) && pokemon.actionsLeft > 0);
@@ -139,15 +141,15 @@ function pushEvents(ctx, state, events) {
       ctx.fx.push({
         uid: event.targetId, cls: "hit", text: event.amount > 0 ? `-${event.amount}` : "0", floatCls: "dmg", crit: event.isCrit,
         note, noteCls: effective ? "good" : "weak",
-        burst: event.isCrit ? "crit" : "hit", sound: event.isCrit ? "crit" : effective ? "super" : resisted || event.amount === 0 ? "resist" : "hit", delay: time - fxTiming.beat + fxTiming.shot, shake: event.isCrit || effective
+        burst: event.isCrit ? "crit" : "hit", sound: event.isCrit ? "crit" : effective ? "super" : resisted || event.amount === 0 ? "resist" : "hit", bar: true, delay: time - fxTiming.beat + fxTiming.shot, shake: event.isCrit || effective
       });
     }
     if (event.type === "statusApplied") ctx.fx.push({ uid: event.targetId, cls: `afflicted-${event.status}`, text: event.status === "poison" ? t("VENENO") : event.status === "burn" ? t("QUEMA") : event.status === "paralysis" ? t("PARÁLISIS") : t("RETROCESO"), floatCls: "statusFx", burst: event.status === "poison" ? "poison" : event.status === "paralysis" ? "electric" : "fire", delay: time });
-    if (event.type === "statusDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", delay: time });
+    if (event.type === "statusDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", bar: true, delay: time });
     if (event.type === "flinched") ctx.fx.push({ uid: event.targetId, cls: "staggered", text: t("¡RETROCESO!"), floatCls: "statusFx", delay: time });
     if (event.type === "paralyzed") ctx.fx.push({ uid: event.targetId, cls: "afflicted-paralysis", text: t("¡PARALIZADO!"), floatCls: "statusFx", burst: "electric", delay: time });
     if (event.type === "fainted") ctx.fx.push({ uid: event.pokemonId, cls: "faint", sound: "faint", delay: time - fxTiming.beat + fxTiming.shot + 150 });
-    if (event.type === "healed") ctx.fx.push({ uid: event.targetId, cls: "healed", text: `+${event.amount}`, floatCls: "heal", burst: "heal", sound: "heal", delay: time });
+    if (event.type === "healed") ctx.fx.push({ uid: event.targetId, cls: "healed", text: `+${event.amount}`, floatCls: "heal", burst: "heal", sound: "heal", bar: true, delay: time });
     if (event.type === "shieldGained") ctx.fx.push({ uid: event.targetId, cls: "shielded", text: `+${event.amount}`, floatCls: "shieldFx", burst: "shield", sound: "shield", delay: time });
     if (event.type === "cardsDrawn") event.cardUids.forEach((uid, index) => ctx.fx.push({ cardUid: uid, cls: "dealt", delay: 120 * index + time }));
     if (event.type === "modifierAdded") ctx.fx.push({ banner: `${event.label} · ${event.kind === "cost" ? `COSTOS ${event.amount}` : `POD +${event.amount}`}`, sound: "shield", delay: time });
@@ -165,7 +167,7 @@ function pushEvents(ctx, state, events) {
     if (event.type === "statChanged") ctx.fx.push({ uid: event.targetId, cls: event.up ? "charge" : "hit", text: `${statNames[event.stat] ?? event.stat} ${event.up ? "▲" : "▼"}`, floatCls: event.up ? "heal" : "statusFx", delay: time });
     if (event.type === "abilityCopied") ctx.fx.push({ uid: event.targetId, cls: "charge", text: `✦ ${event.name}`, floatCls: "passiveFx", burst: "card", sound: "passive", delay: time });
     if (event.type === "weatherStarted") ctx.fx.push({ banner: weatherNames[event.weather] ?? event.weather, sound: "passive", delay: time });
-    if (event.type === "weatherDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", delay: time });
+    if (event.type === "weatherDamage") ctx.fx.push({ uid: event.targetId, cls: "hit", text: `-${event.amount}`, floatCls: "statusFx", bar: true, delay: time });
     if (event.type === "loafing") ctx.fx.push({ uid: event.targetId, cls: "staggered", text: t("HOLGAZANEA"), floatCls: "statusFx", delay: time });
     if (event.type === "combatEnded") ctx.fx.push({ sound: event.result === "victory" ? "victory" : "defeat", delay: time + 200 });
   }
@@ -235,12 +237,14 @@ function moveBadges(move) {
 function hpBar(pokemon) {
   const percent = Math.max(0, Math.round((pokemon.hp / pokemon.maxHp) * 100));
   const before = hpMemory.get(pokemon.uid) ?? percent;
+  const textBefore = hpTextMemory.get(pokemon.uid) ?? `${pokemon.hp}/${pokemon.maxHp}`;
   hpMemory.set(pokemon.uid, percent);
+  hpTextMemory.set(pokemon.uid, `${pokemon.hp}/${pokemon.maxHp}`);
   const tone = percent > 50 ? "good" : percent > 25 ? "warn" : "low";
   return h("div", { class: "hp" },
     h("span", { class: "hpLabel" }, t("PS")),
     h("div", { class: "hpTrack" }, h("div", { class: `hpFill ${tone}`, style: `width:${before}%`, "data-to": percent })),
-    h("span", { class: "hpNum" }, `${pokemon.hp}/${pokemon.maxHp}`),
+    h("span", { class: "hpNum", "data-to-text": `${pokemon.hp}/${pokemon.maxHp}` }, textBefore),
     pokemon.shield ? h("span", { class: "shieldTag" }, icon("shield", { scale: 2 }), pokemon.shield) : null);
 }
 

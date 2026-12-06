@@ -147,12 +147,23 @@ export function playEffects(root, effects) {
   }
 }
 
-// Las barras de vida arrancan en el valor anterior y se deslizan al nuevo.
-export function animateBars(root) {
+// Las barras de vida arrancan en el valor anterior y se deslizan al nuevo recién cuando llega el golpe
+// (fx con `bar: true`), así la animación del ataque se aprecia antes de descontar la vida.
+export function animateBars(root, effects = []) {
+  const dropAt = new Map();
+  for (const fx of effects) if (fx.bar && fx.uid) dropAt.set(fx.uid, Math.min(dropAt.get(fx.uid) ?? Infinity, fx.delay ?? 0));
+  const apply = (bar) => {
+    bar.style.width = `${bar.dataset.to}%`;
+    const number = bar.closest(".hp")?.querySelector(".hpNum[data-to-text]");
+    if (number) number.textContent = number.dataset.toText;
+  };
   const bars = root.querySelectorAll(".hpFill[data-to]");
   requestAnimationFrame(() => requestAnimationFrame(() => {
     bars.forEach((bar) => {
-      bar.style.width = `${bar.dataset.to}%`;
+      const uid = bar.closest("[data-uid]")?.dataset.uid;
+      const wait = dropAt.get(uid) ?? 0;
+      if (wait > 0) setTimeout(() => apply(bar), wait + 60);
+      else apply(bar);
     });
   }));
 }

@@ -202,7 +202,7 @@ function applyFx() {
   const effects = ctx.fx;
   ctx.fx = [];
   playEffects(root, effects);
-  animateBars(root);
+  animateBars(root, effects);
 }
 
 function closeLog() {
